@@ -219,13 +219,14 @@ $\int \!x^2\sin \left( \lambda\,x \right) {dx}= \frac{2\lambda x \sin(\lambda x)
 \[
 F(w)=\mathcal{F}\{f(t)\}=\frac{\sqrt{\pi}}{2}e^{-w^2/16}.
 \]
-\item[b)] (0.75 ponto) Usando a propriedade da transformada da derivada, calcule $G(w)=\mathcal{F}\{g(t)\}$, onde
+\item[b)] (0.75 ponto) Calcule
 \[
-g(t)=f'(t)=-8te^{-4t^2}.
+g(t)=\mathcal{F}^{-1}\left\{\frac{i\sqrt{\pi}}{2}w e^{-w^2/16}\right\}.
 \]
-\item[c)] (0.75 ponto) Usando o resultado do item b) e a propriedade de modulação, calcule $H(w)=\mathcal{F}\{h(t)\}$, onde
+\item[c)] (0.75 ponto) Calcule
 \[
-h(t)=g(t)\cos(3t).
+h(t)=\mathcal{F}^{-1}\left\{\frac{i\sqrt{\pi}}{4}
+\left[(w-3)e^{-(w-3)^2/16}+(w+3)e^{-(w+3)^2/16}\right]\right\}.
 \]
 \end{itemize}
 
