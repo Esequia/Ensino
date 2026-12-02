@@ -238,22 +238,42 @@ Os quatro primeiros termos não nulos são
 \[\boxed{\frac1\pi+\frac12\cos t+\frac{2}{3\pi}\cos(2t)-\frac{2}{15\pi}\cos(4t).}\]
 
 \newpage
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Resolva os itens abaixo.
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=e^{-4t^2}$ e resolva os itens abaixo.
 \begin{itemize}
-\item[a)] (1.25 ponto) Use a definição de transformada de Fourier e as integrais do formulário para calcular $F(w)=\mathcal{F}\{e^{-4t^2}\}$.
-\item[b)] (1.25 ponto) Usando o resultado anterior e as propriedades da transformada, calcule
-\[g(t)=\mathcal{F}^{-1}\left\{e^{-(w-3)^2/16}+e^{-(w+3)^2/16}\right\}.\]
+\item[a)] (1.0 ponto) Usando a definição de transformada de Fourier e as integrais do formulário, mostre que
+\[
+F(w)=\mathcal{F}\{f(t)\}=\frac{\sqrt{\pi}}{2}e^{-w^2/16}.
+\]
+\item[b)] (0.75 ponto) Usando a propriedade da transformada da derivada, calcule $G(w)=\mathcal{F}\{g(t)\}$, onde
+\[
+g(t)=f'(t)=-8te^{-4t^2}.
+\]
+\item[c)] (0.75 ponto) Usando o resultado do item b) e a propriedade de modulação, calcule $H(w)=\mathcal{F}\{h(t)\}$, onde
+\[
+h(t)=g(t)\cos(3t).
+\]
 \end{itemize}
 
 \noindent {\bf Gabarito -- Questão 3}
-A parte imaginária da integral é nula por paridade. Pela integral 8 do formulário,
+\begin{itemize}
+\item[a)] A parte imaginária da integral é nula por paridade. Pela integral 8 do formulário,
 \[
 F(w)=2\int_0^\infty e^{-4t^2}\cos(wt)\,dt
-=\boxed{\frac{\sqrt\pi}{2}e^{-w^2/16}}.
+=\frac{\sqrt{\pi}}{2}e^{-w^2/16}.
 \]
-A expressão do item b) é $\frac{2}{\sqrt\pi}[F(w-3)+F(w+3)]$.
-Pela modulação, $\mathcal{F}\{e^{-4t^2}\cos(3t)\}=\frac12[F(w-3)+F(w+3)]$. Portanto,
-\[\boxed{g(t)=\frac{4}{\sqrt\pi}e^{-4t^2}\cos(3t).}\]
+\item[b)] Pela propriedade 2, como $f(t)\to0$ quando $t\to\pm\infty$,
+\[
+G(w)=iwF(w)=\boxed{\frac{i\sqrt{\pi}}{2}w e^{-w^2/16}}.
+\]
+\item[c)] Pela propriedade 6,
+\[
+H(w)=\frac12[G(w-3)+G(w+3)].
+\]
+Logo,
+\[
+\boxed{H(w)=\frac{i\sqrt{\pi}}{4}\left[(w-3)e^{-(w-3)^2/16}+(w+3)e^{-(w+3)^2/16}\right]}.
+\]
+\end{itemize}
 
 \newpage
 \noindent $\bullet$ {\bf Questão 4} (2.5 pontos) Sejam $F(w)=\mathcal{F}\{f(t)\}$ e $G(w)=\mathcal{F}\{g(t)\}$, cujos espectros de magnitude são apresentados abaixo:
