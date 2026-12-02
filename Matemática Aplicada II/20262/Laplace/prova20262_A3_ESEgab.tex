@@ -332,30 +332,29 @@ Tabela de transformadas de Laplace:
 \newpage
 
 
-\noindent $\bullet$ {\bf Questão 1} (3.0 pontos)
-Em um modelo simplificado, um medicamento é absorvido instantaneamente e se distribui homogeneamente na corrente sanguínea. Entre as administrações, sua concentração $c(t)$, em $\mathrm{mg/L}$, satisfaz
-\[
-c'(t)=-\frac14 c(t),
-\]
-com $t$ medido em horas. Inicialmente, $c(0)=0$.
+\noindent $\bullet$ {\bf Questão 1} (2.5 pontos)
+Em um modelo simplificado, um medicamento é absorvido instantaneamente e se distribui homogeneamente na corrente sanguínea. Sua concentração $c(t)$ é medida em $\mathrm{mg/L}$ e o tempo $t$ em horas.
 Estavam previstas administrações nos instantes $t=2$, $t=6$ e $t=10$.
 A primeira aumenta a concentração em $4\,\mathrm{mg/L}$, mas a administração prevista para $t=6$ não é realizada.
 A última aumenta a concentração em $D\,\mathrm{mg/L}$, onde $D>0$ deve ser determinado. Não há novas administrações após $t=10$.
+A concentração é modelada pelo PVI
+\[
+\begin{cases}
+c'(t)+\dfrac14c(t)=4\delta(t-2)+D\delta(t-10),\\
+c(0)=0.
+\end{cases}
+\]
 Usando a técnica de transformada de Laplace, resolva os itens abaixo.
 \begin{itemize}
-\item[a)] (0.75 ponto) Escreva a equação diferencial para $c(t)$ usando deltas de Dirac e determine $C(s)=\mathcal{L}\{c(t)\}$ em função de $D$.
-\item[b)] (1.0 ponto) Encontre $c(t)$ em função de $D$.
-\item[c)] (0.75 ponto) Determine $D$ para que a concentração imediatamente após a última administração seja $4\,\mathrm{mg/L}$.
+\item[a)] (0.75 ponto) Determine $C(s)=\mathcal{L}\{c(t)\}$ em função de $D$.
+\item[b)] (0.75 ponto) Encontre $c(t)$ em função de $D$.
+\item[c)] (0.5 ponto) Determine $D$ para que a concentração imediatamente após a última administração seja $4\,\mathrm{mg/L}$.
 \item[d)] (0.5 ponto) Para esse valor de $D$, determine o instante $t>10$ em que a concentração cai para $2\,\mathrm{mg/L}$.
 \end{itemize}
 
 \noindent {\bf Gabarito -- Questão 1}
 \begin{itemize}
-\item[a)] Como não há administração em $t=6$, o modelo é
-\[
-c'(t)+\frac14c(t)=4\delta(t-2)+D\delta(t-10),\qquad c(0)=0.
-\]
-Aplicando as propriedades 2 e 7,
+\item[a)] Aplicando as propriedades 2 e 7,
 \[
 \left(s+\frac14\right)C(s)=4e^{-2s}+De^{-10s},
 \qquad
@@ -417,36 +416,34 @@ Em cada intervalo limitado de tempo, apenas um número finito de parcelas é não n
 
 \newpage
 \noindent $\bullet$ {\bf Questão 3} (2.5 pontos)
-Um oscilador não amortecido, de massa unitária e inicialmente em repouso na posição de equilíbrio, recebe um impacto instantâneo de impulso $-6$ no instante $t=3$. O sinal negativo indica que o impacto atua no sentido oposto ao sentido positivo do deslocamento.
-Seu movimento é modelado por
+Usando a técnica de transformada de Laplace, resolva a seguinte equação integro-diferencial:
 \[
-y''(t)+4y(t)=-6\delta(t-3),
-\qquad y(0)=0,\quad y'(0)=0.
+\begin{cases}
+x'(t)+7x(t)+14\displaystyle\int_0^t x(\tau)\,d\tau
++8\displaystyle\int_0^t(t-\tau)x(\tau)\,d\tau=3u(t),\\
+x(0)=0.
+\end{cases}
 \]
-Usando a técnica de transformada de Laplace, resolva os itens abaixo.
-\begin{itemize}
-\item[a)] (1.0 ponto) Determine $Y(s)=\mathcal{L}\{y(t)\}$.
-\item[b)] (1.0 ponto) Encontre $y(t)$.
-\item[c)] (0.5 ponto) Determine o salto da velocidade no instante do impacto, isto é, $y'(3^+)-y'(3^-)$.
-\end{itemize}
+[Dica: $(s+1)(s+2)(s+4)=s^3+7s^2+14s+8$.]
 
 \noindent {\bf Gabarito -- Questão 3}
-\begin{itemize}
-\item[a)] Aplicando a transformada de Laplace,
+Escrevendo $X(s)=\mathcal{L}\{x(t)\}$ e aplicando as propriedades da derivada, da integral e da convolução,
 \[
-(s^2+4)Y(s)=-6e^{-3s},\qquad
-\boxed{Y(s)=\frac{-6e^{-3s}}{s^2+4}.}
+sX(s)+7X(s)+\frac{14}{s}X(s)+\frac{8}{s^2}X(s)=\frac{3}{s}.
 \]
-\item[b)] Pelo item 13 da tabela e pela propriedade 4,
+Logo,
 \[
-\boxed{y(t)=-3u(t-3)\sin\bigl(2(t-3)\bigr).}
+X(s)=\frac{3s}{s^3+7s^2+14s+8}
+=\frac{3s}{(s+1)(s+2)(s+4)}.
 \]
-\item[c)] Antes do impacto, $y'(3^-)=0$. Para $t>3$,
-$y'(t)=-6\cos(2(t-3))$, logo $y'(3^+)=-6$ e
+Decompondo em frações parciais,
 \[
-\boxed{y'(3^+)-y'(3^-)=-6.}
+X(s)=-\frac{1}{s+1}+\frac{3}{s+2}-\frac{2}{s+4}.
 \]
-\end{itemize}
+Portanto,
+\[
+\boxed{x(t)=-e^{-t}+3e^{-2t}-2e^{-4t}.}
+\]
 
 \newpage
 \noindent $\bullet$ {\bf Questão 4} (2.0 pontos)
