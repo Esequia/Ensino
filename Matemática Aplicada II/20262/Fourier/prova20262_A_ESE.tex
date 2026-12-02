@@ -25,7 +25,7 @@
 
     {\small\bf Departamento de Matemática Pura e Aplicada}
   
-   {\small\bf MAT01168 - Turma A - 2026/1 }
+   {\small\bf MAT01168 - Turma A - 2026/2 }
 
     {\small\bf Prova da área IIb}
 \end{minipage}\hfill\begin{minipage}{7.3cm}
@@ -196,146 +196,43 @@ $\int \!x^2\sin \left( \lambda\,x \right) {dx}= \frac{2\lambda x \sin(\lambda x)
 
 \newpage
 \noindent $\bullet$ {\bf Questão 1} (2.5 pontos) Considere a função
+\[f(t)=4\sin^2(t)+2\sin(4t).\]
+\begin{itemize}
+\item[a)] (0.5 ponto) Calcule o período fundamental e a frequência angular fundamental de $f(t)$.
+\item[b)] (1.0 ponto) Escreva a série na forma exponencial e determine seus coeficientes $C_n$.
+\item[c)] (1.0 ponto) Esboce os diagramas de magnitude e fase dos coeficientes $C_n$.
+\end{itemize}
 
+\newpage
+\noindent $\bullet$ {\bf Questão 2} (2.5 pontos) Considere a função periódica
+\[f(t)=\max\{0,\cos t\}.\]
+\begin{itemize}
+\item[a)] (0.5 ponto) Esboce o gráfico de $f(t)$ em $[-2\pi,2\pi]$ e indique seu período fundamental.
+\item[b)] (1.5 ponto) Calcule os coeficientes $a_0$, $a_n$ e $b_n$ da série de Fourier.
+\item[c)] (0.5 ponto) Escreva os quatro primeiros termos não nulos da série, incluindo o termo constante.
+\end{itemize}
+
+\newpage
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Resolva os itens abaixo.
+\begin{itemize}
+\item[a)] (1.25 ponto) Use a definição de transformada de Fourier e as integrais do formulário para calcular $F(w)=\mathcal{F}\{e^{-4t^2}\}$.
+\item[b)] (1.25 ponto) Usando o resultado anterior e as propriedades da transformada, calcule
+\[g(t)=\mathcal{F}^{-1}\left\{e^{-(w-3)^2/16}+e^{-(w+3)^2/16}\right\}.\]
+\end{itemize}
+
+\newpage
+\noindent $\bullet$ {\bf Questão 4} (2.5 pontos) Sejam $F(w)=\mathcal{F}\{f(t)\}$ e $G(w)=\mathcal{F}\{g(t)\}$, cujos espectros de magnitude são apresentados abaixo:
 \[
-f(t)=t,\qquad -\pi<t<\pi,
+|F(w)|=\begin{cases}2,&|w|<2,\\0,&|w|>2,\end{cases}
+\qquad
+|G(w)|=\begin{cases}1-|w|/2,&|w|<2,\\0,&|w|>2.\end{cases}
 \]
-
-estendida periodicamente com período $2\pi$, isto é, $f(t+2\pi)=f(t)$ para todo $t\in\mathbb{R}$.
-
+\begin{center}\includegraphics[width=0.95\linewidth]{pics/fourier20262_q4.pdf}\end{center}
+Defina $p(t)=g(2t)$ e $h(t)=(f*p)(t)$.
 \begin{itemize}
- \item[a)] (1.5 ponto) Calcule a série de Fourier da função $f(t)$.
-
-\item[b)] (0.5 ponto) Calcule a potência média da função $f(t)$ dada por
-$$
-\frac{1}{T}\int_{-T/2}^{T/2}|f(t)|^2dt.
-$$
-
- \item[c)] (0.5 ponto)  Use o teorema de Parseval para concluir que
- \[
-\sum_{n=1}^{\infty}\frac{1}{n^2}
-=
-\frac{\pi^2}{6}.
-\]
+\item[a)] (0.75 ponto) Esboce o espectro de magnitudes de $p(t)$.
+\item[b)] (0.75 ponto) Esboce o espectro de magnitudes de $h(t)$.
+\item[c)] (1.0 ponto) Calcule a energia total $\displaystyle E_h=\int_{-\infty}^{\infty}|h(t)|^2dt$.
 \end{itemize}
-
-
-
-
-\newpage
-
-
-\noindent $\bullet$ {\bf Questão 2} (2.5 pontos) Considere a função $T$-periódica $f(t)=\sum_{n=-\infty}^{\infty}C_ne^{iw_n t}$ cujos diagramas de espectro são dados nos gráficos abaixo.
-\begin{center}
- \includegraphics{pics/Q1a}
-\end{center}
-
-\begin{itemize}
-\item[a)] (0.5 ponto) Calcule o período fundamental e a frequência angular fundamental da função $f(t)$
-
-\item[b)] (2.0 ponto) Escreva a função $f(t)$ em termos de senos e cossenos.
-\end{itemize}
-
-
-
-
-\newpage
-
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere a função
-$$
-F(w)=\left\{\begin{array}{cc}
-      1,& 550\pi\leq |w|\leq 1100\pi\\\\
-      0,&\text{caso contrário}
-     \end{array}\right.
-$$
-e a função
-$$
-g(t)=-2\cos(880\pi t)+2\cos(1320\pi t).
-$$
-Neste exercício, as frequência estão dadas em radianos por segundo. Responda os itens.
-\begin{itemize}
-\item[a)] (1.0 ponto) Calcule $f(t)=\mathcal{F}^{-1}\{F(w)\}$.
-\item[b)] (1.5 ponto) Marque em cada coluna quais são as notas $g(t)$, $g(2t)$, $f(t)\ast g(t)$, $f(t)\ast g(2t)$, $f(t)\ast g(t/2)$ e $f(t)\ast g(t/4)$.
-\end{itemize}
-\begin{minipage}{6cm}
-\ \ \ \ (0.2 ponto)  $g(t)$
-\begin{itemize}
- \item[(\ \ )] Lá na escala 3
- \item[(\ \ )] Lá na escala 4
- \item[(\ \ )] Lá na escala 5
- \item[(\ \ )] Mi na escala 4
- \item[(\ \ )] Mi na escala 5
- \item[(\ \ )] Sem som (Função nula)
-\end{itemize}
-\end{minipage}\begin{minipage}{6cm}
-\ \ \ (0.2 ponto) $g(2t)$
-\begin{itemize}
- \item[(\ \ )] Lá na escala 3
- \item[(\ \ )] Lá na escala 4
- \item[(\ \ )] Lá na escala 5
- \item[(\ \ )] Mi na escala 4
- \item[(\ \ )] Mi na escala 5
- \item[(\ \ )] Sem som (Função nula)
-\end{itemize}
-\end{minipage}\begin{minipage}{6cm}
-\ \ \ (0.2 ponto)$(f(t)\ast g(t))$
-\begin{itemize}
- \item[(\ \ )] Lá na escala 3
- \item[(\ \ )] Lá na escala 4
- \item[(\ \ )] Lá na escala 5
- \item[(\ \ )] Mi na escala 4
- \item[(\ \ )] Mi na escala 5
- \item[(\ \ )] Sem som (Função nula)
-\end{itemize}
-\end{minipage}
-
-\vspace{3mm}
-
-\noindent\begin{minipage}{6cm}
-\ \ \ \ (0.3 ponto)  $(f(t)\ast g(2t))$
- \begin{itemize}
- \item[(\ \ )] Lá na escala 3
- \item[(\ \ )] Lá na escala 4
- \item[(\ \ )] Lá na escala 5
- \item[(\ \ )] Mi na escala 4
- \item[(\ \ )] Mi na escala 5
- \item[(\ \ )] Sem som (Função nula)
-\end{itemize}
-\end{minipage}\begin{minipage}{6cm}
-\ \ \ (0.3 ponto) $(f(t)\ast g(t/2))$
-\begin{itemize}
- \item[(\ \ )] Lá na escala 3
- \item[(\ \ )] Lá na escala 4
- \item[(\ \ )] Lá na escala 5
- \item[(\ \ )] Mi na escala 4
- \item[(\ \ )] Mi na escala 5
- \item[(\ \ )] Sem som (Função nula)
-\end{itemize}
-\end{minipage}\begin{minipage}{6cm}
-\ \ \ (0.3 ponto)$(f(t)\ast g(t/4))$
-\begin{itemize}
- \item[(\ \ )] Lá na escala 3
- \item[(\ \ )] Lá na escala 4
- \item[(\ \ )] Lá na escala 5
- \item[(\ \ )] Mi na escala 4
- \item[(\ \ )] Mi na escala 5
- \item[(\ \ )] Sem som (Função nula)
-\end{itemize}
-\end{minipage}
-
-
-\newpage
-
-\noindent $\bullet$ {\bf Questão 4} (2.5 pontos) Sejam $f(t)$ e $g(t)$  funções que possuem transformadas de Fourier e $F(w)=\mathcal{F}\{f(t)\}$ e $G(w)=\mathcal{F}\{g(t)\}$. O gráfico abaixo apresenta o diagrama de espectro de magnitudes de $F(w)$.
-\begin{center}
- \includegraphics{pics/Q4a}
-\end{center}
-
-\begin{itemize}
- \item[a)] (0.8 ponto) Esboce o diagrama de magnitudes de $g(t)=f'(t)$.
-  \item[b)] (0.8 ponto) Esboce o diagrama de magnitudes de $h(t)=f''(t)$.
-  \item[c)] (0.9 ponto) Esboce o diagrama de magnitudes de $p(t)=f''(t)\cos(2t)$.
-\end{itemize}
-
 
 \end{document}
