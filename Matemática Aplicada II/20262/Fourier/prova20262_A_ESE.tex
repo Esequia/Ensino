@@ -213,20 +213,22 @@ $\int \!x^2\sin \left( \lambda\,x \right) {dx}= \frac{2\lambda x \sin(\lambda x)
 \end{itemize}
 
 \newpage
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=e^{-4t^2}$ e resolva os itens abaixo.
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=te^{-|t|}$ e resolva os itens abaixo.
 \begin{itemize}
 \item[a)] (1.0 ponto) Usando a definição de transformada de Fourier e as integrais do formulário, mostre que
 \[
-F(w)=\mathcal{F}\{f(t)\}=\frac{\sqrt{\pi}}{2}e^{-w^2/16}.
+F(w)=\mathcal{F}\{f(t)\}=-\frac{4iw}{(1+w^2)^2}.
 \]
 \item[b)] (0.75 ponto) Calcule
 \[
-g(t)=\mathcal{F}^{-1}\left\{\frac{i\sqrt{\pi}}{2}w e^{-w^2/16}\right\}.
+g(t)=\mathcal{F}^{-1}\left\{\frac{4w^2}{(1+w^2)^2}\right\}.
 \]
 \item[c)] (0.75 ponto) Calcule
 \[
-h(t)=\mathcal{F}^{-1}\left\{\frac{i\sqrt{\pi}}{4}
-\left[(w-3)e^{-(w-3)^2/16}+(w+3)e^{-(w+3)^2/16}\right]\right\}.
+h(t)=\mathcal{F}^{-1}\left\{
+\frac{2(w-3)^2}{[1+(w-3)^2]^2}
++\frac{2(w+3)^2}{[1+(w+3)^2]^2}
+\right\}.
 \]
 \end{itemize}
 

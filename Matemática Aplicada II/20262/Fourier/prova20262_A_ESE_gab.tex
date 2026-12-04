@@ -238,41 +238,45 @@ Os quatro primeiros termos não nulos são
 \[\boxed{\frac1\pi+\frac12\cos t+\frac{2}{3\pi}\cos(2t)-\frac{2}{15\pi}\cos(4t).}\]
 
 \newpage
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=e^{-4t^2}$ e resolva os itens abaixo.
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=te^{-|t|}$ e resolva os itens abaixo.
 \begin{itemize}
 \item[a)] (1.0 ponto) Usando a definição de transformada de Fourier e as integrais do formulário, mostre que
 \[
-F(w)=\mathcal{F}\{f(t)\}=\frac{\sqrt{\pi}}{2}e^{-w^2/16}.
+F(w)=\mathcal{F}\{f(t)\}=-\frac{4iw}{(1+w^2)^2}.
 \]
 \item[b)] (0.75 ponto) Calcule
 \[
-g(t)=\mathcal{F}^{-1}\left\{\frac{i\sqrt{\pi}}{2}w e^{-w^2/16}\right\}.
+g(t)=\mathcal{F}^{-1}\left\{\frac{4w^2}{(1+w^2)^2}\right\}.
 \]
 \item[c)] (0.75 ponto) Calcule
 \[
-h(t)=\mathcal{F}^{-1}\left\{\frac{i\sqrt{\pi}}{4}
-\left[(w-3)e^{-(w-3)^2/16}+(w+3)e^{-(w+3)^2/16}\right]\right\}.
+h(t)=\mathcal{F}^{-1}\left\{
+\frac{2(w-3)^2}{[1+(w-3)^2]^2}
++\frac{2(w+3)^2}{[1+(w+3)^2]^2}
+\right\}.
 \]
 \end{itemize}
 
 \noindent {\bf Gabarito -- Questão 3}
 \begin{itemize}
-\item[a)] A parte imaginária da integral é nula por paridade. Pela integral 8 do formulário,
+\item[a)] Como $f(t)=te^{-|t|}$ é ímpar, a parte real da transformada é nula. Pela integral 9 do formulário, com $a=1$ e $m=w$,
 \[
-F(w)=2\int_0^\infty e^{-4t^2}\cos(wt)\,dt
-=\frac{\sqrt{\pi}}{2}e^{-w^2/16}.
+F(w)=-2i\int_0^\infty te^{-t}\sin(wt)\,dt
+=-2i\frac{2w}{(1+w^2)^2}
+=-\frac{4iw}{(1+w^2)^2}.
 \]
 \item[b)] A expressão dada é $G(w)=iwF(w)$. Pela propriedade 2,
 \[
-g(t)=f'(t)=\boxed{-8te^{-4t^2}}.
+g(t)=f'(t)=\boxed{(1-|t|)e^{-|t|}}.
 \]
+Em $t=0$, $f'(0)=1$, também de acordo com essa expressão.
 \item[c)] A expressão dada pode ser escrita como
 \[
 H(w)=\frac12[G(w-3)+G(w+3)].
 \]
 Pela propriedade 6 e pelo item b),
 \[
-h(t)=g(t)\cos(3t)=\boxed{-8te^{-4t^2}\cos(3t)}.
+h(t)=g(t)\cos(3t)=\boxed{(1-|t|)e^{-|t|}\cos(3t)}.
 \]
 \end{itemize}
 
