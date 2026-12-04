@@ -238,46 +238,52 @@ Os quatro primeiros termos não nulos são
 \[\boxed{\frac1\pi+\frac12\cos t+\frac{2}{3\pi}\cos(2t)-\frac{2}{15\pi}\cos(4t).}\]
 
 \newpage
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=te^{-|t|}$ e resolva os itens abaixo.
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=e^{-|t|}\sin(2|t|)$ e resolva os itens abaixo.
 \begin{itemize}
 \item[a)] (1.0 ponto) Usando a definição de transformada de Fourier e as integrais do formulário, mostre que
 \[
-F(w)=\mathcal{F}\{f(t)\}=-\frac{4iw}{(1+w^2)^2}.
+F(w)=\mathcal{F}\{f(t)\}
+=\frac{4(5-w^2)}{[1+(w-2)^2][1+(w+2)^2]}.
 \]
 \item[b)] (0.75 ponto) Calcule
 \[
-g(t)=\mathcal{F}^{-1}\left\{\frac{4w^2}{(1+w^2)^2}\right\}.
-\]
-\item[c)] (0.75 ponto) Calcule
-\[
-h(t)=\mathcal{F}^{-1}\left\{
-\frac{2(w-3)^2}{[1+(w-3)^2]^2}
-+\frac{2(w+3)^2}{[1+(w+3)^2]^2}
+g(t)=\mathcal{F}^{-1}\left\{
+\frac{4iw(5-w^2)}{[1+(w-2)^2][1+(w+2)^2]}
 \right\}.
+\]
+\item[c)] (0.75 ponto) Calcule $h(t)=\mathcal{F}^{-1}\{H(w)\}$, onde
+\[
+H(w)=
+\frac{2i(w-3)[5-(w-3)^2]}{[1+(w-5)^2][1+(w-1)^2]}
++\frac{2i(w+3)[5-(w+3)^2]}{[1+(w+1)^2][1+(w+5)^2]}.
 \]
 \end{itemize}
 
 \noindent {\bf Gabarito -- Questão 3}
 \begin{itemize}
-\item[a)] Como $f(t)=te^{-|t|}$ é ímpar, a parte real da transformada é nula. Pela integral 9 do formulário, com $a=1$ e $m=w$,
+\item[a)] A função $f$ é par. Pela integral 10 do formulário, com $a=1$, $m=2$ e $n=w$,
 \[
-F(w)=-2i\int_0^\infty te^{-t}\sin(wt)\,dt
-=-2i\frac{2w}{(1+w^2)^2}
-=-\frac{4iw}{(1+w^2)^2}.
+F(w)=2\int_0^\infty e^{-t}\sin(2t)\cos(wt)\,dt
+=\frac{4(5-w^2)}{[1+(w-2)^2][1+(w+2)^2]}.
 \]
-\item[b)] A expressão dada é $G(w)=iwF(w)$. Pela propriedade 2,
+\item[b)] A expressão dada é $G(w)=iwF(w)$. Pela propriedade 2, $g(t)=f'(t)$ para $t\ne0$, isto é,
 \[
-g(t)=f'(t)=\boxed{(1-|t|)e^{-|t|}}.
+\boxed{g(t)=
+\begin{cases}
+e^{-t}[2\cos(2t)-\sin(2t)],&t>0,\\
+-e^{t}[2\cos(2t)+\sin(2t)],&t<0.
+\end{cases}}
 \]
-Em $t=0$, $f'(0)=1$, também de acordo com essa expressão.
-\item[c)] A expressão dada pode ser escrita como
+Como $f$ é contínua na origem, sua derivada não contém impulso de Dirac. A inversão no salto fornece $g(0)=0$, a média dos limites laterais $-2$ e $2$.
+\item[c)] A expressão dada satisfaz
 \[
 H(w)=\frac12[G(w-3)+G(w+3)].
 \]
-Pela propriedade 6 e pelo item b),
+Pela propriedade 6,
 \[
-h(t)=g(t)\cos(3t)=\boxed{(1-|t|)e^{-|t|}\cos(3t)}.
+\boxed{h(t)=g(t)\cos(3t),}
 \]
+com $g(t)$ dado no item b).
 \end{itemize}
 
 \newpage

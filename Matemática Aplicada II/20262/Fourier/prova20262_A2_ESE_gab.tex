@@ -245,45 +245,45 @@ Os quatro primeiros termos não nulos são
 \]
 
 \newpage
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=te^{-2|t|}$ e resolva os itens abaixo.
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=te^{-|t|}$ e resolva os itens abaixo.
 \begin{itemize}
 \item[a)] (1.0 ponto) Usando a definição de transformada de Fourier e as integrais do formulário, mostre que
 \[
-F(w)=\mathcal{F}\{f(t)\}=-\frac{8iw}{(4+w^2)^2}.
+F(w)=\mathcal{F}\{f(t)\}=-\frac{4iw}{(1+w^2)^2}.
 \]
 \item[b)] (0.75 ponto) Calcule
 \[
-g(t)=\mathcal{F}^{-1}\left\{\frac{8w^2}{(4+w^2)^2}\right\}.
+g(t)=\mathcal{F}^{-1}\left\{\frac{4w^2}{(1+w^2)^2}\right\}.
 \]
 \item[c)] (0.75 ponto) Calcule
 \[
 h(t)=\mathcal{F}^{-1}\left\{
-\frac{4(w-2)^2}{[4+(w-2)^2]^2}
-+\frac{4(w+2)^2}{[4+(w+2)^2]^2}
+\frac{2(w-3)^2}{[1+(w-3)^2]^2}
++\frac{2(w+3)^2}{[1+(w+3)^2]^2}
 \right\}.
 \]
 \end{itemize}
 
 \noindent {\bf Gabarito -- Questão 3}
 \begin{itemize}
-\item[a)] Como $f(t)=te^{-2|t|}$ é ímpar, a parte real da transformada é nula. Pela integral 9 do formulário, com $a=2$ e $m=w$,
+\item[a)] Como $f(t)=te^{-|t|}$ é ímpar, a parte real da transformada é nula. Pela integral 9 do formulário, com $a=1$ e $m=w$,
 \[
-F(w)=-2i\int_0^\infty te^{-2t}\sin(wt)\,dt
-=-2i\frac{4w}{(4+w^2)^2}
-=-\frac{8iw}{(4+w^2)^2}.
+F(w)=-2i\int_0^\infty te^{-t}\sin(wt)\,dt
+=-2i\frac{2w}{(1+w^2)^2}
+=-\frac{4iw}{(1+w^2)^2}.
 \]
 \item[b)] A expressão dada é $G(w)=iwF(w)$. Pela propriedade 2,
 \[
-g(t)=f'(t)=\boxed{(1-2|t|)e^{-2|t|}}.
+g(t)=f'(t)=\boxed{(1-|t|)e^{-|t|}}.
 \]
 Em $t=0$, $f'(0)=1$, também de acordo com essa expressão.
 \item[c)] A expressão dada pode ser escrita como
 \[
-H(w)=\frac12[G(w-2)+G(w+2)].
+H(w)=\frac12[G(w-3)+G(w+3)].
 \]
 Pela propriedade 6 e pelo item b),
 \[
-h(t)=g(t)\cos(2t)=\boxed{(1-2|t|)e^{-2|t|}\cos(2t)}.
+h(t)=g(t)\cos(3t)=\boxed{(1-|t|)e^{-|t|}\cos(3t)}.
 \]
 \end{itemize}
 
