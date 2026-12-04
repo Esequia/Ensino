@@ -301,9 +301,16 @@ Pela mudança de escala,
 Pelo teorema da convolução,
 \[|H(w)|=|F(w)||P(w)|=\begin{cases}1-|w|/4,&|w|<2,\\0,&|w|>2.\end{cases}\]
 \begin{center}\includegraphics[width=0.9\linewidth]{pics/fourier20262_q4_gab.pdf}\end{center}
-Pelo teorema de Parseval,
-\[E_h=\frac{1}{2\pi}\int_{-2}^{2}(1-|w|/4)^2dw
+Pelo teorema de Parseval e pela paridade de $|H(w)|^2$,
+\[
+E_h=\frac{1}{2\pi}\int_{-2}^{2}(1-|w|/4)^2\,dw
+=\frac{2}{2\pi}\int_0^2(1-w/4)^2\,dw.
+\]
+Logo,
+\[
+E_h=\frac{1}{\pi}\int_0^2\left(1-\frac{w}{2}+\frac{w^2}{16}\right)\,dw
 =\frac{1}{\pi}\left[w-\frac{w^2}{4}+\frac{w^3}{48}\right]_0^2
-=\boxed{\frac{7}{6\pi}}.\]
+=\boxed{\frac{7}{6\pi}}.
+\]
 
 \end{document}
