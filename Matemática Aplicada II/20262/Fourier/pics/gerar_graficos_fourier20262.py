@@ -69,4 +69,6 @@ for gab in [False, True]:
         aa[0].plot([-5,-4,0,4,5],[0,0,.5,0,0],'k',lw=1.8,zorder=3)
         for xx in [-2,2]: guide(aa[1],xx,.5)
         for x,y in [([-3,-2],[0,0]),([-2,0,2],[.5,1,.5]),([2,3],[0,0])]: aa[1].plot(x,y,'k',lw=1.8,zorder=3)
+    for ax in aa:
+        ax.set_aspect('equal', adjustable='box')
     save(fig,'fourier20262_q4'+('_gab' if gab else ''))
