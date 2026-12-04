@@ -214,7 +214,7 @@ As fases são $\phi_0=\phi_{\pm1}=0$, $\phi_2=\pi/2$ e $\phi_{-2}=-\pi/2$. Não 
 
 \newpage
 \noindent $\bullet$ {\bf Questão 2} (2.5 pontos) Considere a função periódica
-\[f(t)=\max\{0,-\cos t\}.\]
+\[f(t)=\max\{0,\sin t\}.\]
 \begin{itemize}
 \item[a)] (0.5 ponto) Esboce o gráfico de $f(t)$ em $[-2\pi,2\pi]$ e indique seu período fundamental.
 \item[b)] (1.5 ponto) Calcule os coeficientes $a_0$, $a_n$ e $b_n$ da série de Fourier.
@@ -222,20 +222,27 @@ As fases são $\phi_0=\phi_{\pm1}=0$, $\phi_2=\pi/2$ e $\phi_{-2}=-\pi/2$. Não 
 \end{itemize}
 
 \noindent {\bf Gabarito -- Questão 2}
-A função tem período fundamental $2\pi$, é par e coincide com $-\cos t$ quando $\pi/2\leq|t|\leq\pi$, sendo nula em $[-\pi/2,\pi/2]$.
+A função tem período fundamental $2\pi$, coincide com $\sin t$ em $[0,\pi]$ e é nula em $[-\pi,0]$.
 \begin{center}\includegraphics[width=0.7\linewidth]{pics/fourier20262_A2_q2_gab.pdf}\end{center}
-Logo, $b_n=0$ e
+Pelas fórmulas dos coeficientes,
 \[
-a_0=\frac{2}{\pi}\int_{\pi/2}^{\pi}(-\cos t)\,dt=\frac{2}{\pi},\qquad
- a_n=\frac{2}{\pi}\int_{\pi/2}^{\pi}(-\cos t)\cos(nt)\,dt.
+a_0=\frac{1}{\pi}\int_0^\pi\sin t\,dt=\frac{2}{\pi},\qquad
+a_n=\frac{1}{\pi}\int_0^\pi\sin t\cos(nt)\,dt.
 \]
-Para $n=1$, $a_1=-1/2$. Usando produto em soma para $n\ne1$,
+Usando produto em soma, obtemos
 \[
-a_{2k}=\frac{2(-1)^{k-1}}{\pi(4k^2-1)},\quad k\ge1,
-\qquad a_{2k+1}=0,\quad k\ge1.
+a_{2k}=-\frac{2}{\pi(4k^2-1)},\quad k\ge1,
+\qquad a_{2k+1}=0,\quad k\ge0.
+\]
+Além disso, pela ortogonalidade dos senos,
+\[
+b_n=\frac{1}{\pi}\int_0^\pi\sin t\sin(nt)\,dt
+=\begin{cases}1/2,&n=1,\\0,&n\ge2.\end{cases}
 \]
 Os quatro primeiros termos não nulos são
-\[\boxed{\frac1\pi-\frac12\cos t+\frac{2}{3\pi}\cos(2t)-\frac{2}{15\pi}\cos(4t).}\]
+\[
+\boxed{\frac1\pi+\frac12\sin t-\frac{2}{3\pi}\cos(2t)-\frac{2}{15\pi}\cos(4t).}
+\]
 
 \newpage
 \noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere $f(t)=te^{-2|t|}$ e resolva os itens abaixo.

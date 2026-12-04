@@ -14,8 +14,8 @@ for ax,y in zip(aa,[[2,1.5,3,1.5,2],[-np.pi/2,0,0,0,np.pi/2]]):
  ax.vlines(x,0,y,color='k',lw=1.7,zorder=3);ax.plot(x,y,'ko',ms=4,zorder=4)
 save(fig,'fourier20262_A2_q1_gab')
 fig,ax=plt.subplots(figsize=(7,2.7));axes(ax,(-7,7),(-.25,1.35),'$t$','$f(t)$',[-2*np.pi,-np.pi,0,np.pi,2*np.pi],[0,1]);ax.set_xticklabels([r'$-2\pi$',r'$-\pi$','',r'$\pi$',r'$2\pi$'])
-for xx in [-np.pi,np.pi]:guide(ax,xx,1)
-t=np.linspace(-2*np.pi,2*np.pi,1601);ax.plot(t,np.maximum(0,-np.cos(t)),'k',lw=1.8,zorder=3);save(fig,'fourier20262_A2_q2_gab')
+for xx in [-1.5*np.pi,.5*np.pi]:guide(ax,xx,1)
+t=np.linspace(-2*np.pi,2*np.pi,1601);ax.plot(t,np.maximum(0,np.sin(t)),'k',lw=1.8,zorder=3);save(fig,'fourier20262_A2_q2_gab')
 for gab in [False,True]:
  fig,aa=plt.subplots(1,2,figsize=(9,2.9))
  if not gab:
