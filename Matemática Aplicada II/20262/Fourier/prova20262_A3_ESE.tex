@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,graphicx,pdfpages}
+\pagestyle{empty}
+\setlength{\topmargin}{-1.2cm}
+\setlength{\oddsidemargin}{-1cm}
+\setlength{\textheight}{27cm}
+\setlength{\textwidth}{18cm}
+\renewcommand{\sin}{\operatorname{sen}}
+\renewcommand{\labelitemi}{$\bullet$}
+\everymath{\displaystyle}
+\begin{document}
+% Capa e formulário preservados do PDF original; somente o semestre foi atualizado.
+\includepdf[pages={1,2}]{pics/formulario_A3_20262.pdf}
+\begin{itemize}
+\item \textbf{Questão 1} (2.5 pontos) Considere a função $f(t)$ dada abaixo.
+\[
+f(t)=\frac{1}{\pi}\frac{6}{9+t^2}
+\]
+\begin{enumerate}
+\renewcommand{\labelenumi}{\alph{enumi})}
+\item (1.0 ponto) Calcule, a partir da definição, a transformada de Fourier da função $f(t)$.
+\item (0.75 ponto) Usando as técnicas estudadas, calcule a transformada de Fourier de $g(t)=f'(t)$ e escreva-a na forma $G(w)=|G(w)|e^{i\phi(w)}$, indicando a fase onde $G(w)\ne 0$.
+\item (0.75 ponto) Calcule a energia total da função $f(t)$.
+\end{enumerate}
+\end{itemize}
+\newpage
+\begin{itemize}
+\item \textbf{Questão 2} (2.5 pontos) Considere a função $f(t)=|\sin(\pi t)|$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\alph{enumi})}
+\item (0.5 ponto) Calcule o período fundamental e a frequência angular fundamental.
+\item (2.0 pontos) Calcule os coeficientes $a_0$, $a_n$ e $b_n$, $n=1,2,3,\ldots$, da série de Fourier da função $f(t)$.
+\end{enumerate}
+\end{itemize}
+\newpage
+\begin{itemize}
+\item \textbf{Questão 3} (2.5 pontos) Os gráficos abaixo apresentam as magnitudes das transformadas de Fourier das funções $f(t)$ e $g(t)$, respectivamente. Considere os espectros nulos fora dos intervalos representados.
+\end{itemize}
+\noindent\includegraphics[width=\textwidth]{pics/fourier20262_A3_q3.pdf}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\alph{enumi})}
+\item (1.25 ponto) Trace o diagrama de magnitudes da transformada de $u(t)=f'(t)\cos(5t)$.
+\item (1.25 ponto) Trace o diagrama de magnitudes da transformada de $h(t)=(f*g)(t)\cos(3t)$.
+\end{enumerate}
+\newpage
+\begin{itemize}
+\item \textbf{Questão 4} (2.5 pontos) Considere a função periódica $f(t)=1+2\sin(2t)-2\cos(2t)+\sin(3t)$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\alph{enumi})}
+\item (1.25 ponto) Liste os coeficientes $a_0$, $a_n$, $b_n$ e $C_n$ das séries de Fourier, indicando os coeficientes nulos.
+\item (1.25 ponto) Esboce os espectros de magnitudes e de fase dos coeficientes $C_n$, usando $w_n=nw_1$, em que $w_1$ é a frequência angular fundamental. Represente a fase apenas onde $C_n\ne 0$.
+\end{enumerate}
+\end{itemize}
+\end{document}
