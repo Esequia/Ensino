@@ -226,19 +226,38 @@ A função tem período fundamental $2\pi$, coincide com $\sin t$ em $[0,\pi]$ e
 \begin{center}\includegraphics[width=0.7\linewidth]{pics/fourier20262_A2_q2_gab.pdf}\end{center}
 Pelas fórmulas dos coeficientes,
 \[
-a_0=\frac{1}{\pi}\int_0^\pi\sin t\,dt=\frac{2}{\pi},\qquad
-a_n=\frac{1}{\pi}\int_0^\pi\sin t\cos(nt)\,dt.
+a_0=\frac{1}{\pi}\int_0^\pi\sin t\,dt=\frac{2}{\pi}.
 \]
-Usando produto em soma, obtemos
+Para $n\ne1$, pela identidade de produto em soma,
+\[
+\begin{aligned}
+a_n&=\frac{1}{\pi}\int_0^\pi\sin t\cos(nt)\,dt\\
+&=\frac{1}{2\pi}\int_0^\pi
+\bigl[\sin((n+1)t)+\sin((1-n)t)\bigr]\,dt\\
+&=\frac{1}{2\pi}\left[
+\frac{1-\cos((n+1)\pi)}{n+1}
++\frac{1-\cos((1-n)\pi)}{1-n}\right]\\
+&=\frac{1-(-1)^{n+1}}{2\pi}
+\left(\frac{1}{n+1}+\frac{1}{1-n}\right)
+=\boxed{\frac{1-(-1)^{n+1}}{\pi(1-n^2)}}.
+\end{aligned}
+\]
+Separadamente,
+\[
+a_1=\frac{1}{\pi}\int_0^\pi\sin t\cos t\,dt
+=\frac{1}{2\pi}[\sin^2t]_0^\pi=0.
+\]
+Para $n$ par, o numerador da expressão geral vale $2$; para $n$ ímpar, vale zero. Portanto,
 \[
 a_{2k}=-\frac{2}{\pi(4k^2-1)},\quad k\ge1,
 \qquad a_{2k+1}=0,\quad k\ge0.
 \]
-Além disso, pela ortogonalidade dos senos,
+Além disso, para os coeficientes de seno, usamos a ortogonalidade em $[0,\pi]$:
 \[
 b_n=\frac{1}{\pi}\int_0^\pi\sin t\sin(nt)\,dt
 =\begin{cases}1/2,&n=1,\\0,&n\ge2.\end{cases}
 \]
+Em particular, $b_1=\frac1\pi\int_0^\pi\sin^2t\,dt=1/2$; para $n\ne1$, a integral é zero.
 Os quatro primeiros termos não nulos são
 \[
 \boxed{\frac1\pi+\frac12\sin t-\frac{2}{3\pi}\cos(2t)-\frac{2}{15\pi}\cos(4t).}

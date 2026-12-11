@@ -224,12 +224,28 @@ As fases são $\phi_0=0$, $\phi_{\pm1}=\pi$ (módulo $2\pi$), $\phi_2=-\pi/2$ e 
 \noindent {\bf Gabarito -- Questão 2}
 A função tem período fundamental $2\pi$, é par e coincide com $\cos t$ em $[-\pi/2,\pi/2]$, sendo nula no restante de $[-\pi,\pi]$.
 \begin{center}\includegraphics[width=0.7\linewidth]{pics/fourier20262_q2_gab.pdf}\end{center}
-Logo, $b_n=0$ e
+Como $f$ é par, $f(t)\sin(nt)$ é ímpar e, portanto, $b_n=0$. Temos
 \[
-a_0=\frac{2}{\pi}\int_0^{\pi/2}\cos t\,dt=\frac{2}{\pi},\qquad
- a_n=\frac{2}{\pi}\int_0^{\pi/2}\cos t\cos(nt)\,dt.
+a_0=\frac{2}{\pi}\int_0^{\pi/2}\cos t\,dt=\frac{2}{\pi}.
 \]
-Para $n=1$, $a_1=1/2$. Usando produto em soma para $n\ne1$,
+Para $n\ne1$, pela identidade de produto em soma,
+\[
+\begin{aligned}
+a_n&=\frac{2}{\pi}\int_0^{\pi/2}\cos t\cos(nt)\,dt\\
+&=\frac{1}{\pi}\int_0^{\pi/2}\bigl[\cos((n-1)t)+\cos((n+1)t)\bigr]\,dt\\
+&=\frac{1}{\pi}\left[
+\frac{\sin((n-1)\pi/2)}{n-1}+
+\frac{\sin((n+1)\pi/2)}{n+1}\right]\\
+&=\boxed{\frac{2\cos(n\pi/2)}{\pi(1-n^2)}}.
+\end{aligned}
+\]
+O caso $n=1$ deve ser calculado separadamente:
+\[
+a_1=\frac{2}{\pi}\int_0^{\pi/2}\cos^2t\,dt
+=\frac{1}{\pi}\left[t+\frac{\sin(2t)}{2}\right]_0^{\pi/2}
+=\frac12.
+\]
+Para $n=2k$, $\cos(n\pi/2)=(-1)^k$; para $n$ ímpar, esse cosseno é zero. Assim,
 \[
 a_{2k}=\frac{2(-1)^{k-1}}{\pi(4k^2-1)},\quad k\ge1,
 \qquad a_{2k+1}=0,\quad k\ge1.
