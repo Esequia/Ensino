@@ -209,32 +209,35 @@ $$D_{\vec u}c(P)=\vec\nabla c(P)\cdot\vec u=-\frac{10}{9}\frac35-\frac{20}{9}\fr
 O sinal negativo indica que a concentração diminui ao partir de $P$ nessa direção.
 \end{enumerate}
 \newpage
-\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere a família de campos vetoriais, definida em $\mathbb R^3$,
-$$\vec F_\alpha(x,y,z)=(2xy+z)\vec i+(x^2+\alpha z)\vec j+(x+2y)\vec k,\qquad\alpha\in\mathbb R,$$
+\noindent $\bullet$ {\bf Questão 3} (2.5 pontos) Considere os campos vetoriais, definidos em $\mathbb R^3$,
+$$\vec F(x,y,z)=(2xy+z)\vec i+(x^2+2z)\vec j+(x+2y)\vec k$$
+e
+$$\vec G(x,y,z)=(2xy+z)\vec i+x^2\vec j+(x+2y)\vec k,$$
 e a curva $C$ parametrizada por
 $$\vec r(t)=t\vec i+t^2\vec j+t^3\vec k,\qquad0\leq t\leq1,$$
 orientada no sentido de $t$ crescente.
 \begin{enumerate}
-\item[a)] (0.75 ponto) Determine para quais valores de $\alpha$ o campo $\vec F_\alpha$ é conservativo.
-\item[b)] (0.75 ponto) Para o valor encontrado no item a), determine uma função potencial.
-\item[c)] (0.5 ponto) Para esse mesmo valor de $\alpha$, calcule o trabalho ao longo de $C$ usando o potencial.
-\item[d)] (0.5 ponto) Para $\alpha=0$, calcule o trabalho ao longo de $C$ por integração direta.
+\item[a)] (0.5 ponto) Verifique se o campo $\vec F$ é conservativo. Se for conservativo, calcule o potencial.
+\item[b)] (0.5 ponto) Verifique se o campo $\vec G$ é conservativo. Se for conservativo, calcule o potencial.
+\item[c)] (0.75 ponto) Calcule a integral de linha de $\vec F$ sobre $C$. Se for conservativo, use o potencial. Se não for, use integração direta.
+\item[d)] (0.75 ponto) Calcule a integral de linha de $\vec G$ sobre $C$. Se for conservativo, use o potencial. Se não for, use integração direta.
 \end{enumerate}
 \par\medskip\noindent\textbf{Gabarito.}
 \begin{enumerate}
-\item[a)] Calculando o rotacional, $\vec\nabla\times\vec F_\alpha=(2-\alpha,0,0)$.
-O campo é de classe $C^1$ em $\mathbb R^3$, que é simplesmente conexo. Assim, é conservativo se, e somente se, $\boxed{\alpha=2}$.
-\item[b)] Integrando $\phi_x=2xy+z$ em relação a $x$,
+\item[a)] Calculando o rotacional, $\vec\nabla\times\vec F=\vec0$.
+O campo é de classe $C^1$ em $\mathbb R^3$, que é simplesmente conexo; portanto, é conservativo.
+Integrando $\phi_x=2xy+z$ em relação a $x$,
 $$\phi=x^2y+xz+h(y,z).$$
 A igualdade $\phi_y=x^2+2z$ fornece $h=2yz+k(z)$. Finalmente,
 $\phi_z=x+2y+k'(z)=x+2y$, logo $k$ é constante e
 $$\boxed{\phi(x,y,z)=x^2y+xz+2yz+K.}$$
-\item[c)] Os extremos da curva são $(0,0,0)$ e $(1,1,1)$. Pelo teorema fundamental das integrais de linha,
-$$\boxed{W_2=\phi(1,1,1)-\phi(0,0,0)=4.}$$
-\item[d)] Para $\alpha=0$,
-$$\vec F_0(\vec r(t))=(3t^3,t^2,t+2t^2),\qquad\vec r\,'(t)=(1,2t,3t^2).$$
+\item[b)] Como $\vec\nabla\times\vec G=(2,0,0)\ne\vec0$, o campo $\vec G$ não é conservativo e não possui função potencial em $\mathbb R^3$.
+\item[c)] Como $\vec F$ é conservativo e os extremos da curva são $(0,0,0)$ e $(1,1,1)$, pelo teorema fundamental das integrais de linha,
+$$\boxed{\int_C\vec F\cdot d\vec r=\phi(1,1,1)-\phi(0,0,0)=4.}$$
+\item[d)] Como $\vec G$ não é conservativo, usamos a parametrização:
+$$\vec G(\vec r(t))=(3t^3,t^2,t+2t^2),\qquad\vec r\,'(t)=(1,2t,3t^2).$$
 Portanto,
-$$\boxed{W_0=\int_0^1(8t^3+6t^4)\,dt=2+\frac65=\frac{16}{5}.}$$
+$$\boxed{\int_C\vec G\cdot d\vec r=\int_0^1(8t^3+6t^4)\,dt=2+\frac65=\frac{16}{5}.}$$
 \end{enumerate}
 \newpage
 \noindent $\bullet$ {\bf Questão 4} (3.0 pontos) Seja $S$ a parte do paraboloide
