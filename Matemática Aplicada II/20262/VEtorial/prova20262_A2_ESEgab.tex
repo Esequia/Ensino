@@ -1,0 +1,612 @@
+%!TEX program = pdflatex
+
+\documentclass[10pt,a4paper]{article}%
+\usepackage{amsmath,amsfonts,amstext,amsthm,esint}%,esint
+%\usepackage{pstricks,pst-plot}%
+\usepackage{graphics}%
+\usepackage[dvips]{graphicx}%
+%\usepackage[brazil]{babel}%
+\usepackage[latin1]{inputenc}%
+ \usepackage{tabu}
+\pagestyle{empty}%
+
+\usepackage{layout}  
+% 
+
+\setlength{\topmargin}{-2.5cm} \setlength{\oddsidemargin}{-1cm} %%% top margin -3
+\setlength{\evensidemargin}{1cm} \setlength{\textheight}{27cm}
+\setlength{\textwidth}{18cm}
+
+
+\renewcommand{\sin}{\operatorname{sen}}
+\renewcommand{\sinh}{\operatorname{senh}}
+
+\newcommand{\rot}{\vec{\nabla}\times}
+\newcommand{\grad}{\vec{\nabla}}
+\newcommand{\diver}{\vec{\nabla}\cdot}
+\newcommand{\F}{\vec{F}}
+\newcommand{\G}{\vec{G}}
+
+\everymath{\displaystyle}
+\begin{document}
+
+\noindent
+\begin{minipage}[l]{8.5cm}
+
+    {\small\bf UFRGS }
+    
+{\small\bf INSTITUTO DE MATEMÁTICA E ESTATÍSTICA}
+
+    {\small\bf Departamento de Matemática Pura e Aplicada}
+  
+   {\small\bf MAT01168 - Turma A - 2026/2 }
+
+    {\small\bf Prova da área I}
+\end{minipage}\hfill\begin{minipage}{7.3cm}
+    \begin{tabular}{|c|c|c|c|c|}  \hline
+        {\bf 1}&{\bf 2}&{\bf 3}& {\bf 4}& {\bf Total}\!\! \\
+        \hline\hline \hspace*{1cm}  &  \hspace*{1cm} & \hspace*{1cm} & \hspace*{1cm}& \hspace*{1cm}  \\
+        &&&& \\
+
+        &&&& \\
+        \hline
+    \end{tabular}
+\end{minipage}
+
+\vspace{0.2cm} \noindent \rule {17.9cm}{0.05cm}
+
+\linespread{1.0}
+
+\vspace{0,2cm} {\normalsize \noindent {\bf Nome:} \underline
+{\hspace{11.9cm}} {\bf Cartão:} \underline {\hspace{3.1cm}} 
+
+\large
+%%%%%%%%%%%%%%% questão 1
+\vspace{.5cm}
+
+\noindent {\footnotesize
+Regras Gerais:
+\begin{itemize}
+\item Não é permitido o uso de calculadoras, telefones ou qualquer outro recurso computacional ou de comunicação.
+\item Trabalhe individualmente e sem uso de material de consulta além do fornecido.
+\item Devolva o caderno de questões preenchido ao final da prova.
+\end{itemize}
+Regras para as questões abertas
+\begin{itemize}
+\item Seja sucinto, completo e claro.
+\item Justifique todo procedimento usado. 
+\item Indique identidades matemáticas usadas, em especial, itens da tabela.
+\item Use notação matemática consistente.
+\end{itemize}
+\vspace{5pt}
+
+\vspace{5pt}
+\begin{minipage}[l]{9cm}
+\noindent {\footnotesize Tabela do operador $\vec{\nabla}$:\\
+$f=f(x,y,z)$ e $g=g(x,y,z)$ são funções escalares;\\ $\vec{F}=\vec{F}(x,y,z)$ e $\vec{G}=\vec{G}(x,y,z)$ são funções vetoriais.\\
+{\tabulinesep=1mm
+\begin{tabu}{|l|c|}
+\hline
+1.& $\displaystyle\vec{\nabla}\left(f+g\right)=\vec{\nabla}f+\vec{\nabla}g$\\
+\hline
+2.& $\displaystyle\vec{\nabla}\cdot\left(\vec{F}+\vec{G}\right)=\vec{\nabla}\cdot \vec{F}+\vec{\nabla}\cdot \vec{G}$\\
+\hline
+3.&  $\displaystyle\vec{\nabla}\times\left(\vec{F}+\vec{G}\right)=\vec{\nabla}\times \vec{F}+\vec{\nabla}\times \vec{G}$\\
+\hline
+4.&  $\displaystyle\vec{\nabla}\left(fg\right)=f\vec{\nabla} g+g\vec{\nabla} f$\\
+\hline
+5.&  $\displaystyle\vec{\nabla}\cdot\left(f\vec{F}\right)=\left(\vec{\nabla}f\right) \cdot\vec{F}+f\left(\vec{\nabla}\cdot \vec{F}\right)$\\
+\hline
+6.&   $\displaystyle\vec{\nabla}\times\left(f\vec{F}\right)=\vec{\nabla}f \times\vec{F}+f\vec{\nabla}\times \vec{F}$\\
+\hline
+7.&  \begin{tabu}{c} $\displaystyle\vec{\nabla}\cdot \vec{\nabla} f=\vec{\nabla}^2f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}$,\\onde $\vec{\nabla}^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$ é o operador laplaciano	\end{tabu}\\
+\hline
+8.&$\displaystyle\vec{\nabla}\times\left( \vec{\nabla} f\right)=0$\\
+\hline
+9.&$\displaystyle\vec{\nabla}\cdot\left( \vec{\nabla}\times \vec{F}\right)=0$\\
+\hline
+10.&$\displaystyle\vec{\nabla}\times\left( \vec{\nabla}\times \vec{F}\right)=\vec{\nabla}\left(\vec{\nabla}\cdot \vec{F}\right)-\vec{\nabla}^2\vec{F}$\\
+\hline
+11.&$\displaystyle\vec{\nabla}\cdot\left( \vec{F}\times \vec{G}\right)=\vec{G}\cdot \left(\vec{\nabla}\times\vec{F}\right)-\vec{F}\cdot \left(\vec{\nabla}\times\vec{G}\right)$\\
+\hline
+12.&$\displaystyle\begin{array}{l}\vec{\nabla}\times\left( \vec{F}\times \vec{G}\right)=\left(\vec{G}\cdot \vec{\nabla}\right)\vec{F}-\vec{G}\left(\vec{\nabla}\cdot \vec{F}\right)-\\ ~\qquad\qquad\qquad-\left(\vec{F}\cdot \vec{\nabla}\right)\vec{G}+\vec{F}\left(\vec{\nabla}\cdot \vec{G}\right)\end{array}$\\
+\hline
+13.&$\displaystyle\begin{array}{l}\vec{\nabla}\left( \vec{F}\cdot \vec{G}\right)=\left(\vec{G}\cdot \vec{\nabla}\right)\vec{F}+\left(\vec{F}\cdot \vec{\nabla}\right)\vec{G}+\\\qquad\qquad\quad+\vec{F}\times\left(\vec{\nabla} \times \vec{G}\right)+\vec{G}\times\left(\vec{\nabla} \times \vec{F}\right)\end{array}$\\
+\hline
+14.&$\vec{\nabla}\varphi(r) = \varphi'(r)\hat{r}$\\
+\hline
+\end{tabu}}
+}
+\end{minipage}\begin{minipage}[l]{6cm}
+\noindent {\footnotesize Curvatura, torção e aceleração:\\
+{\tabulinesep=1mm
+\begin{tabu}{|c|c|}
+\hline
+Nome  & Fórmula\\
+\hline
+Vetor normal & $\vec{N}=\frac{\vec{r}\!~'(t)\times \vec{r}\!~''(t)\times \vec{r}\!~'(t)}{\left\|\vec{r}\!~'(t)\times \vec{r}\!~''(t)\times \vec{r}\!~'(t)\right\|}$ \\
+\hline
+Vetor binormal & $\vec{B}=\frac{\vec{r}\!~'(t)\times \vec{r}\!~''(t)}{\left\|\vec{r}\!~'(t)\times \vec{r}\!~''(t)\right\|}$ \\
+\hline
+ Curvatura & $\kappa=\left\|\frac{d\vec{T}}{ds} \right\|=\left\|\frac{\frac{d\vec{T}}{dt}}{\frac{ds}{dt}} \right\|=\frac{\left\|\frac{d\vec{T}}{dt}\right\|}{\left\|\frac{d\vec{r}}{dt}\right\|} =\frac{\|\vec{r}\!~'(t)\times\vec{r}\!~''(t)\|}{\|\vec{r}\!~'(t)\|^3}$ \\
+\hline
+ Torção &$\tau=-\frac{d\vec{B}}{ds}\cdot \vec{N}=\frac{\left(\vec{r}\!~'(t)\times \vec{r}\!~''(t)\right) \cdot \vec{r}\!~'''(t)}{\|\vec{r}'(t)\times \vec{r}\!~''(t)\|^2}$ \\
+\hline
+ \begin{tabu}{c} Módulo\\ da Torção\end{tabu} & $|\tau|=\left\|\frac{d\vec{B}}{ds} \right\|=\left\|\frac{\frac{d\vec{B}}{dt}}{\frac{ds}{dt}} \right\|=\frac{\left\|\frac{d\vec{B}}{dt}\right\|}{\left\|\frac{d\vec{r}}{dt}\right\|} $\\
+\hline
+ \begin{tabu}{c} Aceleração\\ normal\end{tabu} & $a_N=\frac{\|\vec{a}\times\vec{v}\|}{v}=\frac{v^2}{\rho}=\kappa v^2$\\
+\hline
+ \begin{tabu}{c} Aceleração\\ tangencial\end{tabu} & $a_T=\frac{\vec{a}\cdot\vec{v}}{v}=\frac{dv}{dt}$\\
+\hline
+\end{tabu}}
+}
+
+\vspace{10pt}
+
+\noindent Equações de Frenet-Serret:\\
+{\tabulinesep=1mm
+\begin{tabu}{|ccccc|}
+\hline
+$\frac{d \vec{T} }{ds}$ & $=$ &                  &$\kappa   \vec{N}$&\\
+$\frac{d\vec{N}}{ds}$   & $=$ & $-\kappa \vec{T}$&&+$\tau \vec{B}$\\
+$\frac{d\vec{B}}{ds}$   & $=$ &                  &$-\tau\vec{N}$    &\\
+\hline
+\end{tabu}
+}
+
+\end{minipage}
+
+%\layout{cm}
+
+\newpage
+ 
+\noindent $\bullet$ {\bf Questão 1} (3.5 pontos): Considere a curva
+
+$$
+\vec{r}(t)
+=
+t\,\vec{i}
++
+t^2\,\vec{j}
++
+t^3\,\vec{k},
+\qquad 0\leq t\leq 1.
+$$
+
+\begin{enumerate}
+\item[a)] (0.75 ponto) Determine o vetor tangente unitário $\vec{T}(t)$.
+
+\item[b)] (0.75 ponto) Determine a curvatura $\kappa(t)$ da curva.
+
+\item[c)] (0.75 ponto) Determine a torção $\tau(t)$ da curva.
+
+\item[d)] (0.75 ponto) Calcule o vetor binormal unitário $\vec{B}$ e justifique porque a curva não está contida em um plano.
+
+\item[e)] (0.5 ponto) Se um objeto se desloca na trajetória descrita por essa curva com velocidade igual a $(1+t^2)$ m/s, quais seriam as acelerações tangencial e normal?
+
+\end{enumerate}
+
+\bigskip
+
+\noindent\textbf{Solução:}
+
+\begin{enumerate}
+\item[a)] Temos
+
+$$
+\vec{r}'(t)
+=
+\vec{i}
++
+2t\,\vec{j}
++
+3t^2\,\vec{k}.
+$$
+
+Logo,
+
+$$
+\|\vec{r}'(t)\|
+=
+\sqrt{1+4t^2+9t^4}.
+$$
+
+Portanto, o vetor tangente unitário é
+
+$$
+\boxed{
+\vec{T}(t)
+=
+\frac{
+\vec{i}
++
+2t\,\vec{j}
++
+3t^2\,\vec{k}
+}{
+\sqrt{1+4t^2+9t^4}
+}.
+}
+$$
+
+\item[b)] A curvatura é dada por
+
+$$
+\kappa(t)
+=
+\frac{
+\|\vec{r}'(t)\times\vec{r}''(t)\|
+}{
+\|\vec{r}'(t)\|^3
+}.
+$$
+
+Como
+
+$$
+\vec{r}''(t)
+=
+2\,\vec{j}
++
+6t\,\vec{k},
+$$
+
+temos
+
+\begin{align*}
+\vec{r}'(t)\times\vec{r}''(t)
+&=\left|
+\begin{array}{ccc}
+\vec{i} & \vec{j} & \vec{k}\\
+1 & 2t & 3t^2\\
+0 & 2 & 6t
+\end{array}\right|\\
+&=
+t^2\vec{i}
+-6t\vec{j}
++2\vec{k}.
+\end{align*}
+
+Assim,
+
+$$
+\|\vec{r}'(t)\times\vec{r}''(t)\|
+=
+\sqrt{36t^4+36t^2+4}
+=
+2\sqrt{9t^4+9t^2+1}.
+$$
+
+Portanto,
+
+$$
+\boxed{
+\kappa(t)
+=
+\frac{
+2\sqrt{9t^4+9t^2+1}
+}{
+(1+4t^2+9t^4)^{3/2}
+}.
+}
+$$
+
+\item[c)] A torção é dada por
+
+$$
+\tau(t)
+=
+\frac{
+(\vec{r}'(t)\times\vec{r}''(t))
+\cdot\vec{r}'''(t)
+}{
+\|\vec{r}'(t)\times\vec{r}''(t)\|^2
+}.
+$$
+
+Como
+
+$$
+\vec{r}'''(t)=6\vec{k},
+$$
+
+temos
+
+\begin{align*}
+(\vec{r}'(t)\times\vec{r}''(t))
+\cdot\vec{r}'''(t)
+&=
+(-6t^2\vec{i}-6t\vec{j}+2\vec{k})
+\cdot 6\vec{k}\\
+&=12.
+\end{align*}
+
+Além disso,
+
+$$
+\|\vec{r}'(t)\times\vec{r}''(t)\|^2
+=
+36t^4+36t^2+4
+=
+4(9t^4+9t^2+1).
+$$
+
+Logo,
+
+$$
+\boxed{
+\tau(t)
+=
+\frac{3}{9t^4+9t^2+1}.
+}
+$$
+
+\item[d)] O vetor binormal unitário é dado porque
+\begin{align*}
+\vec{B}&=\frac{\vec{r}'(t)\times\vec{r}''(t)}{\|\vec{r}'(t)\times\vec{r}''(t)\|}
+\\&=\frac{
+6t^2\vec{i}
+-6t\vec{j}
++2\vec{k}}{2\sqrt{9t^4+9t^2+1}}
+\\&=\frac{
+3t^2\vec{i}
+-3t\vec{j}
++\vec{k}}{\sqrt{9t^4+9t^2+1}}.
+\end{align*}
+
+Para uma curva ser plana, o binormal deveria ser um vetor constante ou a torção deveria ser zero, o que não é o caso.
+
+\item[e)] A velocidade escalar do objeto é
+
+$$
+v(t)=1+t^2.
+$$
+
+A aceleração tangencial é dada por
+
+$$
+a_T(t)=\frac{dv}{dt}.
+$$
+
+Logo,
+
+$$
+\boxed{
+a_T(t)=2t\ \text{m/s}^2.
+}
+$$
+
+A aceleração normal é dada por
+
+$$
+a_N(t)=\kappa(t)v(t)^2.
+$$
+
+Como
+
+$$
+v(t)^2=(1+t^2)^2,
+$$
+
+obtemos
+
+$$
+\boxed{
+a_N(t)
+=
+\frac{
+2\sqrt{9t^4+9t^2+1}\,(1+t^2)^2
+}{
+(1+4t^2+9t^4)^{3/2}
+}
+\ \text{m/s}^2.
+}
+$$
+
+\end{enumerate}
+\newpage
+
+
+\noindent $\bullet$ {\bf Questão 2} (1.5 pontos): Considere um potencial central $\phi(r)$, onde $r=\|\vec{r}\|=\sqrt{x^2+y^2+z^2}$ e $\vec{r}=x\vec{i}+y\vec{j}+z\vec{k}$.
+
+\begin{enumerate}
+\item[a)] (0.5 ponto) Mostre que 
+$$
+\vec{\nabla}\phi=\frac{\phi'(r)}{r}\vec{r}.
+$$
+
+\item[b)] (1.0 ponto) Calcule o laplaciano $\vec{\nabla}^2\phi$ em termos de $\phi'(r)$ e $\phi''(r)$. 
+
+{\it[Dica: Comece usando o item 5 da tabela da expressão do item a)]}
+\end{enumerate}
+
+\bigskip
+
+\noindent\textbf{Solução:}
+
+\begin{enumerate}
+\item[a)] Usando o item 14 da tabela
+
+$$
+\vec{\nabla}\phi
+=\phi'(r)\hat{r}=
+\phi'(r)\frac{\vec{r}}{r}=\frac{\phi'(r)}{r}\vec{r}.
+$$
+
+\item[b)] Calculamos o Laplaciano usando o item 5 da tabela
+
+\begin{align*}
+\vec{\nabla}^2\phi&=\vec{\nabla}\cdot\left(\vec{\nabla}\phi\right)\\
+&=\vec{\nabla}\cdot\left(\frac{\phi'(r)}{r}\vec{r}\right)\\
+&=\vec{\nabla}\left(\frac{\phi'(r)}{r}\right)\cdot\vec{r}+  \left(\frac{\phi'(r)}{r}\right)\vec{\nabla}\cdot \vec{r}
+\end{align*}
+Novamente usando o item 14 e calculando $\vec{\nabla}\cdot \vec{r}=3$, temos:
+\begin{align*}
+\vec{\nabla}^2\phi&=\frac{d}{dr}\left(\frac{\phi'(r)}{r}\right)\hat{r}\cdot \vec{r}+  3\left(\frac{\phi'(r)}{r}\right)\\
+&=\left(\frac{r\phi''(r)-\phi'(r)}{r^2}\right)\hat{r}\cdot r\hat{r}+  3\left(\frac{\phi'(r)}{r}\right)
+\end{align*}
+Finalmente, como $\hat{r}\cdot \hat{r}=1$, temos
+\begin{align*}
+\vec{\nabla}^2\phi&=\frac{r^2\phi''(r)-r\phi'(r)}{r^2}+  3\frac{\phi'(r)}{r}\\
+&=\phi''(r)+  2\frac{\phi'(r)}{r}.
+\end{align*}
+\end{enumerate}
+
+
+\newpage
+
+\noindent $\bullet$ {\bf Questão 3} (2.0 pontos): Considere o campo vetorial
+$$
+\vec{F}(x,y,z)
+=
+y\,\vec{i}
++
+z\,\vec{j}
++
+x\,\vec{k}.
+$$
+
+Seja $C$ a curva parametrizada por
+
+$$
+\vec{r}(t)
+=
+t\,\vec{i}
++
+t^2\,\vec{j}
++
+t^3\,\vec{k},
+\qquad
+0\leq t\leq1.
+$$
+
+\begin{enumerate}
+\item[a)] (1.0 ponto) Verifique se o campo vetorial $\vec{F}$ é conservativo. Em caso afirmativo, determine uma função potencial $\phi(x,y,z)$ tal que $\vec{\nabla} \phi=\vec{F}$.
+\item[b)] (1.0 ponto) Calcule a integral de linha
+\[
+\int_C \vec{F}\cdot d\vec{r}.
+\]
+
+\end{enumerate}
+
+
+\vspace{0.5cm}
+
+\noindent\textbf{Solução:}
+\begin{enumerate}
+ \item[a)] Calculamos o rotacional
+ $$\vec{\nabla}\times\vec{F}=\left|
+\begin{array}{ccc} 
+ \vec{i}&\vec{j}&\vec{k}\\
+ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\
+ y&z&x
+\end{array} \right|=(0-0)\vec{i}+(0-1)\vec{j}+(0-1)\vec{k}=-\vec{j}-\vec{k}.$$
+ Como o rotacional não é o vetor nulo, também não é conservativo.
+
+ 
+\item[b)] Para calcular a integral diretamente, utilizamos a parametrização da curva e calculamos
+$$
+\vec{r}'(t)
+=
+\vec{i}
++
+2t\,\vec{j}
++
+3t^2\,\vec{k}.
+$$
+e
+$$
+\vec{F}(\vec{r}(t))
+=
+t^2\,\vec{i}
++
+t^3\,\vec{j}
++
+t\,\vec{k}.
+$$
+
+Assim,
+
+$$
+\begin{aligned}
+\vec{F}(\vec{r}(t))\cdot\vec{r}'(t)
+&=
+(t^2)(1)
++
+(t^3)(2t)
++
+(t)(3t^2)\\
+&=
+t^2+2t^4+3t^3\\&=
+\int_0^1
+\left(t^2+3t^3+2t^4\right)\,dt\\
+&=
+\left[
+\frac{t^3}{3}
++
+\frac{3t^4}{4}
++
+\frac{2t^5}{5}
+\right]_0^1\\
+&=
+\frac13+\frac34+\frac25\\
+&=\frac{89}{60}
+\end{aligned}
+$$
+\end{enumerate}
+ 
+
+
+
+\newpage
+\noindent $\bullet$ {\bf Questão 4} (3.0 pontos) Considere o campo vetorial 
+$$ \vec{F}(x,y,z) = \vec{i} + y^2\vec{j} + z^2\vec{k}. 
+$$ 
+Seja $S$ a superfície fechada limitada pelo cilindro 
+$$ x^2+y^2=1 $$
+e pelos planos 
+$$ z=0 \qquad\text{e}\qquad z=2, $$ 
+orientada pela normal apontada para fora. 
+\begin{enumerate} \item[(a)] (2.0 pontos) Calcule diretamente o fluxo do campo $\vec{F}$ através de $S$ dado por $\iint_S \vec{F}\cdot\vec{n}\,dS$. Separe a superfície em suas três partes: a superfície lateral do cilindro e os dois discos. A superfície lateral pode ser quebrada em outras duas: $y=\pm \sqrt{1-x^2}$. Esse item vale meio ponto para cada uma das quatro integrais. 
+
+\item[(b)](1.0 ponto) Calcule o mesmo fluxo utilizando o Teorema da Divergência. 
+\end{enumerate} 
+
+\vspace{1cm} 
+
+\noindent\textbf{Solução.} \medskip 
+
+\noindent\textbf{(a) Cálculo direto} A superfície $S$ é composta pela superfície lateral do cilindro, pelo disco inferior e pelo disco superior. Denotaremos essas partes por $S_L$, $S_1$ e $S_2$, respectivamente. Assim, 
+$$ \iint_S \vec{F}\cdot\vec{n}\,dS = \iint_{S_L}\vec{F}\cdot\vec{n}\,dS + \iint_{S_1}\vec{F}\cdot\vec{n}\,dS + \iint_{S_2}\vec{F}\cdot\vec{n}\,dS. $$ 
+\medskip \noindent\textbf{Superfície lateral $S_L$.} Considere as duas partes: $S_{L1}: y=\sqrt{1-x^2}$ e $S_{L1}: y=-\sqrt{1-x^2}$, $-1\leq x\leq 1$ e $0\leq z\leq 2$. Definimos $G_1=y-\sqrt{1-x^2}$ e $G_2=y+\sqrt{1-x^2}$ com gradientes 
+$$\vec{\nabla}G_1=\frac{x}{\sqrt{1-x^2}}\vec{i}+\vec{j}\qquad \text{e}\qquad \vec{\nabla}G_2=-\frac{x}{\sqrt{1-x^2}}\vec{i}+\vec{j}$$ 
+Observamos que $\vec{\nabla}G_1$ está corretamente orientado e $\vec{\nabla}G_2$ precisa de correção. Também, em $S_{L1}$, o campo assume a forma $\vec{F}(x,y,z)=\vec{i}+(1-x^2)\vec{j}+z^2\vec{k}$ e, em $S_{L2}$, a forma $\vec{F}(x,y,z)=\vec{i}-(1-x^2)\vec{j}+z^2\vec{k}$. Logo, 
+$$ \begin{aligned} \iint_{S_{L1}}\vec{F}\cdot\vec{n}\,dS &=\iint_{R}\vec{F}\cdot\vec{\nabla}G_1\,dA\\
+&=\iint_{R}\left(\vec{i}+(1-x^2)\vec{j}+z^2\vec{k}\right)\cdot\left(\frac{x}{\sqrt{1-x^2}}\vec{i}+\vec{j}\right)\,dA\\ &=\iint_{R}\left(\frac{x}{\sqrt{1-x^2}}+(1-x^2)\right)\,dA\\
+&=\int_{-1}^1\int_0^2\left(\frac{x}{\sqrt{1-x^2}}+(1-x^2)\right)\,dzdx\\
+&=2\int_{-1}^1\left(\frac{x}{\sqrt{1-x^2}}+(1-x^2)\right)\,dx\\
+&=2\left[\sqrt{1-x^2}+x-\frac{x^3}{3}\right]_{-1}^1\\
+&=\frac{8}{3}.
+\end{aligned} $$
+e
+$$
+\begin{aligned} \iint_{S_{L2}}\vec{F}\cdot\vec{n}\,dS &=-\iint_{R}\vec{F}\cdot\vec{\nabla}G_2\,dA\\
+&=-\iint_{R}\left(\vec{i}+(-\sqrt{1-x^2})^2\vec{j}+z^2\vec{k}\right)\cdot\left(-\frac{x}{\sqrt{1-x^2}}\vec{i}+\vec{j}\right)\,dA\\ &=-\iint_{R}\left(-\frac{x}{\sqrt{1-x^2}}+(1-x^2)\right)\,dA\\
+&=\int_{-1}^1\int_0^2\left(\frac{x}{\sqrt{1-x^2}}-(1-x^2)\right)\,dzdx\\
+&=2\int_{-1}^1\left(\frac{x}{\sqrt{1-x^2}}-(1-x^2)\right)\,dx\\
+&=2\left[\sqrt{1-x^2}-x+\frac{x^3}{3}\right]_{-1}^1\\
+&=-\frac{8}{3}.
+\end{aligned}
+$$
+
+\noindent\textbf{Disco Inferior $S_1$.} Em $S_{1}$ temos $z=0$ e a normal é $-\vec{k}$. Também, $\vec{F}=\vec{i}+y^2\vec{j}$. Portanto, $$ \begin{aligned} \iint_{S_1}\vec{F}\cdot\vec{n}\,dS &=\iint_{D}\left(\vec{i}+y^2\vec{j}\right)\cdot (-\vec{k})\,dA\\ &=0. \end{aligned} $$ \noindent\textbf{Disco Superior $S_2$.} Em $S_{2}$ temos $z=2$ e a normal é $\vec{k}$. Também, $\vec{F}=\vec{i}+y^2\vec{j}+4\vec{k}$. Portanto, $$ \begin{aligned} \iint_{S_2}\vec{F}\cdot\vec{n}\,dS &=\iint_{D}\left(\vec{i}+y^2\vec{j}+4\vec{k}\right)\cdot (\vec{k})\,dA\\ &=4\iint_{D}dA=4\pi. \end{aligned} $$ 
+
+Portanto,
+$$
+\iint_S \vec{F}\cdot\vec{n}\,dS=4\pi+\frac{8}{3}-\frac{8}{3}+0=4\pi.
+$$
+
+
+\noindent\textbf{(b) Teorema da Divergência} O Divergente é dado por $\vec{\nabla}\cdot \vec{F}=2y+2z$. pelo teorema da divergência, temos: \begin{align*} \iint_S\vec{F}\cdot \vec{n}dS&=\iiint_V\vec{\nabla}\cdot \vec{F}dV\\ &=\iiint_V (2y+2z)dV\\ &=\int_0^{2\pi}\int_0^1\int_0^2 (2r\sin(\theta)+2z)rdzdrd\theta\\ &=\int_0^{2\pi}\int_0^1 (2r\sin(\theta)+4)rdrd\theta\\ &=\int_0^{2\pi}\left[ \frac{r^3}{3}\sin(\theta)+2r^2\right]_{r=0}^1d\theta\\ &=\int_0^{2\pi}\left( \frac{1}{3}\sin(\theta)+2\right)d\theta\\ &=\int_0^{2\pi}\left( -\frac{1}{3}\cos(\theta)+2\right)d\theta\\ &=4\pi. \end{align*}
+
+\end{document}

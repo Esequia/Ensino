@@ -1,0 +1,819 @@
+%!TEX program = pdflatex
+
+\documentclass[10pt,a4paper]{article}%
+\usepackage{amsmath,amsfonts,amstext,amsthm,esint}%,esint
+%\usepackage{pstricks,pst-plot}%
+\usepackage{graphics}%
+\usepackage[dvips]{graphicx}%
+%\usepackage[brazil]{babel}%
+\usepackage[latin1]{inputenc}%
+ \usepackage{tabu}
+\pagestyle{empty}%
+
+\usepackage{layout}  
+% 
+
+\setlength{\topmargin}{-2.5cm} \setlength{\oddsidemargin}{-1cm} %%% top margin -3
+\setlength{\evensidemargin}{1cm} \setlength{\textheight}{27cm}
+\setlength{\textwidth}{18cm}
+
+
+\renewcommand{\sin}{\operatorname{sen}}
+\renewcommand{\sinh}{\operatorname{senh}}
+
+\newcommand{\rot}{\vec{\nabla}\times}
+\newcommand{\grad}{\vec{\nabla}}
+\newcommand{\diver}{\vec{\nabla}\cdot}
+\newcommand{\F}{\vec{F}}
+\newcommand{\G}{\vec{G}}
+
+\everymath{\displaystyle}
+\begin{document}
+
+\noindent
+\begin{minipage}[l]{8.5cm}
+
+    {\small\bf UFRGS }
+    
+{\small\bf INSTITUTO DE MATEMÁTICA E ESTATÍSTICA}
+
+    {\small\bf Departamento de Matemática Pura e Aplicada}
+  
+   {\small\bf MAT01168 - Turma A - 2026/2 }
+
+    {\small\bf Prova da área I}
+\end{minipage}\hfill\begin{minipage}{7.3cm}
+    \begin{tabular}{|c|c|c|c|c|}  \hline
+        {\bf 1}&{\bf 2}&{\bf 3}& {\bf 4}& {\bf Total}\!\! \\
+        \hline\hline \hspace*{1cm}  &  \hspace*{1cm} & \hspace*{1cm} & \hspace*{1cm}& \hspace*{1cm}  \\
+        &&&& \\
+
+        &&&& \\
+        \hline
+    \end{tabular}
+\end{minipage}
+
+\vspace{0.2cm} \noindent \rule {17.9cm}{0.05cm}
+
+\linespread{1.0}
+
+\vspace{0,2cm} {\normalsize \noindent {\bf Nome:} \underline
+{\hspace{11.9cm}} {\bf Cartão:} \underline {\hspace{3.1cm}} 
+
+\large
+%%%%%%%%%%%%%%% questão 1
+\vspace{.5cm}
+
+\noindent {\footnotesize
+Regras Gerais:
+\begin{itemize}
+\item Não é permitido o uso de calculadoras, telefones ou qualquer outro recurso computacional ou de comunicação.
+\item Trabalhe individualmente e sem uso de material de consulta além do fornecido.
+\item Devolva o caderno de questões preenchido ao final da prova.
+\end{itemize}
+Regras para as questões abertas
+\begin{itemize}
+\item Seja sucinto, completo e claro.
+\item Justifique todo procedimento usado. 
+\item Indique identidades matemáticas usadas, em especial, itens da tabela.
+\item Use notação matemática consistente.
+\end{itemize}
+\vspace{5pt}
+
+\vspace{5pt}
+\begin{minipage}[l]{9cm}
+\noindent {\footnotesize Tabela do operador $\vec{\nabla}$:\\
+$f=f(x,y,z)$ e $g=g(x,y,z)$ são funções escalares;\\ $\vec{F}=\vec{F}(x,y,z)$ e $\vec{G}=\vec{G}(x,y,z)$ são funções vetoriais.\\
+{\tabulinesep=1mm
+\begin{tabu}{|l|c|}
+\hline
+1.& $\displaystyle\vec{\nabla}\left(f+g\right)=\vec{\nabla}f+\vec{\nabla}g$\\
+\hline
+2.& $\displaystyle\vec{\nabla}\cdot\left(\vec{F}+\vec{G}\right)=\vec{\nabla}\cdot \vec{F}+\vec{\nabla}\cdot \vec{G}$\\
+\hline
+3.&  $\displaystyle\vec{\nabla}\times\left(\vec{F}+\vec{G}\right)=\vec{\nabla}\times \vec{F}+\vec{\nabla}\times \vec{G}$\\
+\hline
+4.&  $\displaystyle\vec{\nabla}\left(fg\right)=f\vec{\nabla} g+g\vec{\nabla} f$\\
+\hline
+5.&  $\displaystyle\vec{\nabla}\cdot\left(f\vec{F}\right)=\left(\vec{\nabla}f\right) \cdot\vec{F}+f\left(\vec{\nabla}\cdot \vec{F}\right)$\\
+\hline
+6.&   $\displaystyle\vec{\nabla}\times\left(f\vec{F}\right)=\vec{\nabla}f \times\vec{F}+f\vec{\nabla}\times \vec{F}$\\
+\hline
+7.&  \begin{tabu}{c} $\displaystyle\vec{\nabla}\cdot \vec{\nabla} f=\vec{\nabla}^2f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}$,\\onde $\vec{\nabla}^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$ é o operador laplaciano	\end{tabu}\\
+\hline
+8.&$\displaystyle\vec{\nabla}\times\left( \vec{\nabla} f\right)=0$\\
+\hline
+9.&$\displaystyle\vec{\nabla}\cdot\left( \vec{\nabla}\times \vec{F}\right)=0$\\
+\hline
+10.&$\displaystyle\vec{\nabla}\times\left( \vec{\nabla}\times \vec{F}\right)=\vec{\nabla}\left(\vec{\nabla}\cdot \vec{F}\right)-\vec{\nabla}^2\vec{F}$\\
+\hline
+11.&$\displaystyle\vec{\nabla}\cdot\left( \vec{F}\times \vec{G}\right)=\vec{G}\cdot \left(\vec{\nabla}\times\vec{F}\right)-\vec{F}\cdot \left(\vec{\nabla}\times\vec{G}\right)$\\
+\hline
+12.&$\displaystyle\begin{array}{l}\vec{\nabla}\times\left( \vec{F}\times \vec{G}\right)=\left(\vec{G}\cdot \vec{\nabla}\right)\vec{F}-\vec{G}\left(\vec{\nabla}\cdot \vec{F}\right)-\\ ~\qquad\qquad\qquad-\left(\vec{F}\cdot \vec{\nabla}\right)\vec{G}+\vec{F}\left(\vec{\nabla}\cdot \vec{G}\right)\end{array}$\\
+\hline
+13.&$\displaystyle\begin{array}{l}\vec{\nabla}\left( \vec{F}\cdot \vec{G}\right)=\left(\vec{G}\cdot \vec{\nabla}\right)\vec{F}+\left(\vec{F}\cdot \vec{\nabla}\right)\vec{G}+\\\qquad\qquad\quad+\vec{F}\times\left(\vec{\nabla} \times \vec{G}\right)+\vec{G}\times\left(\vec{\nabla} \times \vec{F}\right)\end{array}$\\
+\hline
+14.&$\vec{\nabla}\varphi(r) = \varphi'(r)\hat{r}$\\
+\hline
+\end{tabu}}
+}
+\end{minipage}\begin{minipage}[l]{6cm}
+\noindent {\footnotesize Curvatura, torção e aceleração:\\
+{\tabulinesep=1mm
+\begin{tabu}{|c|c|}
+\hline
+Nome  & Fórmula\\
+\hline
+Vetor normal & $\vec{N}=\frac{\vec{r}\!~'(t)\times \vec{r}\!~''(t)\times \vec{r}\!~'(t)}{\left\|\vec{r}\!~'(t)\times \vec{r}\!~''(t)\times \vec{r}\!~'(t)\right\|}$ \\
+\hline
+Vetor binormal & $\vec{B}=\frac{\vec{r}\!~'(t)\times \vec{r}\!~''(t)}{\left\|\vec{r}\!~'(t)\times \vec{r}\!~''(t)\right\|}$ \\
+\hline
+ Curvatura & $\kappa=\left\|\frac{d\vec{T}}{ds} \right\|=\left\|\frac{\frac{d\vec{T}}{dt}}{\frac{ds}{dt}} \right\|=\frac{\left\|\frac{d\vec{T}}{dt}\right\|}{\left\|\frac{d\vec{r}}{dt}\right\|} =\frac{\|\vec{r}\!~'(t)\times\vec{r}\!~''(t)\|}{\|\vec{r}\!~'(t)\|^3}$ \\
+\hline
+ Torção &$\tau=-\frac{d\vec{B}}{ds}\cdot \vec{N}=\frac{\left(\vec{r}\!~'(t)\times \vec{r}\!~''(t)\right) \cdot \vec{r}\!~'''(t)}{\|\vec{r}'(t)\times \vec{r}\!~''(t)\|^2}$ \\
+\hline
+ \begin{tabu}{c} Módulo\\ da Torção\end{tabu} & $|\tau|=\left\|\frac{d\vec{B}}{ds} \right\|=\left\|\frac{\frac{d\vec{B}}{dt}}{\frac{ds}{dt}} \right\|=\frac{\left\|\frac{d\vec{B}}{dt}\right\|}{\left\|\frac{d\vec{r}}{dt}\right\|} $\\
+\hline
+ \begin{tabu}{c} Aceleração\\ normal\end{tabu} & $a_N=\frac{\|\vec{a}\times\vec{v}\|}{v}=\frac{v^2}{\rho}=\kappa v^2$\\
+\hline
+ \begin{tabu}{c} Aceleração\\ tangencial\end{tabu} & $a_T=\frac{\vec{a}\cdot\vec{v}}{v}=\frac{dv}{dt}$\\
+\hline
+\end{tabu}}
+}
+
+\vspace{10pt}
+
+\noindent Equações de Frenet-Serret:\\
+{\tabulinesep=1mm
+\begin{tabu}{|ccccc|}
+\hline
+$\frac{d \vec{T} }{ds}$ & $=$ &                  &$\kappa   \vec{N}$&\\
+$\frac{d\vec{N}}{ds}$   & $=$ & $-\kappa \vec{T}$&&+$\tau \vec{B}$\\
+$\frac{d\vec{B}}{ds}$   & $=$ &                  &$-\tau\vec{N}$    &\\
+\hline
+\end{tabu}
+}
+
+\end{minipage}
+
+%\layout{cm}
+
+\newpage
+
+\noindent $\bullet$ {\bf Questão 1} (3.5 pontos): Considere a curva
+
+$$
+\vec{r}(t)
+=
+t\,\vec{i}
++
+t^2\,\vec{j}
++
+(t-t^2)\,\vec{k},
+\qquad 0\leq t\leq 1.
+$$
+
+\begin{enumerate}
+\item[a)] (0.75 ponto) Determine o vetor tangente unitário $\vec{T}(t)$.
+
+\item[b)] (0.75 ponto)  Determine a curvatura $\kappa(t)$ da curva.
+
+\item[c)] (0.75 ponto)  Determine a torção $\tau(t)$ da curva.
+
+\item[d)] (0.75 ponto)  Mostre que a curva está contida em um plano e determine a equação desse plano.
+
+\item[e)] (0.5 ponto) Se um objeto se desloca na trajetória descrita por essa curva com velocidade igual a $(2t) m/s$, qual seria as acelerações tangencial e normal?
+
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Solução:}
+\begin{enumerate}
+ \item[a)]  Temos
+$$
+\vec{r}'(t)
+=
+\vec{i}
++
+2t\,\vec{j}
++
+(1-2t)\,\vec{k}.
+$$
+e
+$$
+\begin{aligned}
+\|\vec{r}'(t)\|
+&=
+\sqrt{1+4t^2+(1-2t)^2}\\
+&=
+\sqrt{2-4t+8t^2}.
+\end{aligned}
+$$
+
+Portanto, o vetor tangente unitário é
+
+$$
+\boxed{
+\vec{T}(t)
+=
+\frac{
+\vec{i}+2t\,\vec{j}+(1-2t)\,\vec{k}
+}{
+\sqrt{2-4t+8t^2}
+}
+}.
+$$
+
+\item[b)]
+
+Temos
+
+$$
+\vec{r}''(t)
+=
+2\,\vec{j}-2\,\vec{k}.
+$$
+
+O produto vetorial é dado por
+
+$$
+\begin{aligned}
+\vec{r}'(t)\times\vec{r}''(t)
+&=
+\begin{vmatrix}
+\vec{i}&\vec{j}&\vec{k}\\
+1&2t&1-2t\\
+0&2&-2
+\end{vmatrix}\\
+&=
+-2\,\vec{i}
++
+2\,\vec{j}
++
+2\,\vec{k}.
+\end{aligned}
+$$
+
+Assim,
+
+$$
+\left\|
+\vec{r}'(t)\times\vec{r}''(t)
+\right\|
+=
+\sqrt{(-2)^2+2^2+2^2}
+=
+2\sqrt{3}.
+$$
+
+Utilizando a fórmula
+
+$$
+\kappa(t)
+=
+\frac{
+\|\vec{r}'(t)\times\vec{r}''(t)\|
+}{
+\|\vec{r}'(t)\|^3
+},
+$$
+
+obtemos
+
+$$
+\boxed{
+\kappa(t)
+=
+\frac{2\sqrt{3}}
+{(2-4t+8t^2)^{3/2}}
+}.
+$$
+
+
+\item[c)] Derivando novamente,
+
+$$
+\vec{r}'''(t)=\vec{0}.
+$$
+
+A torção é dada por
+
+$$
+\tau(t)
+=
+\frac{
+(\vec{r}'(t)\times\vec{r}''(t))
+\cdot\vec{r}'''(t)
+}{
+\|\vec{r}'(t)\times\vec{r}''(t)\|^2
+}.
+$$
+
+Como
+
+$$
+\vec{r}'''(t)=\vec{0},
+$$
+
+segue que
+
+$$
+\boxed{\tau(t)=0}.
+$$
+
+\item[d)] A torção é nula, o que garante que a curva está contida em algum plano. Como
+
+$$
+x(t)=t,
+\qquad
+y(t)=t^2,
+\qquad
+z(t)=t-t^2,
+$$
+
+temos
+
+$$
+\begin{aligned}
+x(t)-y(t)-z(t)
+&=
+t-t^2-(t-t^2)\\
+&=0.
+\end{aligned}
+$$
+
+Portanto, todos os pontos da curva satisfazem
+
+$$
+x-y-z=0.
+$$
+
+Assim, a curva está contida no plano inclinado
+
+$$
+\boxed{x-y-z=0}.
+$$
+
+
+\item[e)] $a_T=v'=2$ e $a_N=\kappa v^2=\frac{8t^2\sqrt{3}}
+{(2-4t+8t^2)^{3/2}}$
+
+
+\end{enumerate}
+
+
+\newpage
+\noindent $\bullet$ {\bf Questão 2} (1.5 pontos): Um alpinista encontra-se em uma montanha cuja superfície, em uma determinada região, pode ser modelada pela função 
+$$ z=f(x,y)=1000+200x+150y-x^2-y^2, $$ 
+em que $x$ e $y$ são coordenadas horizontais, medidas em quilômetros, e $z$ representa a altitude, em metros. No instante considerado, o alpinista está no ponto $$ P=(2,1). $$ 
+\begin{enumerate} 
+\item[a)] (0.5 ponto) Determine a direção, no plano horizontal, na qual o alpinista deve caminhar a partir de $P$ para que sua altitude aumente o mais rapidamente possível.
+\item[(b)] (0.5 ponto) Calcule a taxa máxima de variação da altitude no ponto $P$. 
+\item[(c)] (0.5 ponto) O alpinista decide caminhar, a partir de $P$, na direção do vetor \[ \vec{u}=\frac{1}{5}(3\vec{i}+4\vec{j}). \] Determine a derivada direcional de $f$ em $P$ nessa direção e interprete geometricamente o sinal. 
+\end{enumerate} 
+\noindent\textbf{Solução:}
+O gradiente de $f$ é
+
+$$
+\nabla f(x,y)
+=
+\frac{\partial f}{\partial x}\vec{i}
++
+\frac{\partial f}{\partial y}\vec{j}=(200-2x)\vec{i}+(150-2y)\vec{j}.
+$$
+
+No ponto $P=(2,1)$,
+
+$$
+\nabla f(2,1)
+=
+(200-4)\vec{i}+(150-2)\vec{j}=196\vec{i}+148\vec{j}.
+$$
+
+
+\begin{enumerate}
+
+\item[a)] O gradiente aponta na direção de maior crescimento da função. Portanto, o alpinista deve caminhar na direção do vetor
+
+$$
+\nabla f(2,1)=196\vec{i}+148\vec{j}.
+$$
+
+Uma direção unitária correspondente é
+
+$$
+\vec{u}_{\max}
+=
+\frac{\nabla f(2,1)}
+{\left\|\nabla f(2,1)\right\|}.
+$$
+
+Como
+
+$$
+\left\|\nabla f(2,1)\right\|
+=
+\sqrt{196^2+148^2}
+=
+4\sqrt{4801},
+$$
+
+temos
+
+$$
+\boxed{
+\vec{u}_{\max}
+=
+\frac{49}{\sqrt{4801}}\vec{i}
++
+\frac{37}{\sqrt{4801}}\vec{j}.
+}
+$$
+
+\item[b)] A taxa máxima de variação da altitude é o módulo do gradiente:
+
+$$
+\boxed{
+\left\|\nabla f(2,1)\right\|
+=
+4\sqrt{4801}
+\approx 277{,}1\ \text{m/km}.
+}
+$$
+
+Assim, na direção de maior subida, a altitude aumenta aproximadamente
+$277{,}1$ metros a cada quilômetro percorrido horizontalmente.
+
+\item[c)] A derivada direcional de $f$ no ponto $P$ na direção do vetor unitário $\vec{u}$ é dada por
+
+$$
+D_{\vec{u}}f(P)
+=
+\nabla f(P)\cdot\vec{u}.
+$$
+
+Como
+
+$$
+\vec{u}
+=
+\frac{1}{5}(3\vec{i}+4\vec{j})
+=
+\frac35\vec{i}+\frac45\vec{j},
+$$
+
+obtemos
+
+$$
+D_{\vec{u}}f(2,1)
+=
+(196\vec{i}+148\vec{j})
+\cdot
+\left(
+\frac35\vec{i}+\frac45\vec{j}
+\right).
+$$
+
+Logo,
+
+$$
+D_{\vec{u}}f(2,1)
+=
+196\left(\frac35\right)
++
+148\left(\frac45\right)
+=
+\frac{588+592}{5}
+=
+236.
+$$
+
+Portanto,
+
+$$
+\boxed{
+D_{\vec{u}}f(2,1)=236\ \text{m/km}.
+}
+$$
+
+Como a derivada direcional é positiva, a altitude aumenta quando o alpinista caminha nessa direção. O valor $236\ \text{m/km}$ significa que, nessa direção, a altitude aumenta aproximadamente $236$ metros para cada quilômetro percorrido horizontalmente.
+
+Além disso, como
+
+$$
+236<4\sqrt{4801}\approx277{,}1,
+$$
+
+essa não é a direção de maior subida. A direção de maior subida é a direção do gradiente, encontrada no item (a).
+
+\end{enumerate}
+
+\newpage
+
+\noindent $\bullet$ {\bf Questão 3} (2.0 pontos): Considere o campo vetorial
+$$
+\vec{F}(x,y,z)
+=
+y\,\vec{i}
++
+z\,\vec{j}
++
+x\,\vec{k}.
+$$
+
+Seja $C$ a curva parametrizada por
+
+$$
+\vec{r}(t)
+=
+t\,\vec{i}
++
+t^2\,\vec{j}
++
+t^3\,\vec{k},
+\qquad
+0\leq t\leq1.
+$$
+
+\begin{enumerate}
+\item[a)] (1.0 ponto) Verifique se o campo vetorial $\vec{F}$ é conservativo. Em caso afirmativo, determine uma função potencial $\phi(x,y,z)$ tal que $\vec{\nabla} \phi=\vec{F}$.
+\item[b)] (1.0 ponto) Calcule a integral de linha
+\[
+\int_C \vec{F}\cdot d\vec{r}.
+\]
+
+\end{enumerate}
+
+
+\vspace{0.5cm}
+
+\noindent\textbf{Solução:}
+\begin{enumerate}
+ \item[a)] Calculamos o rotacional
+ $$\vec{\nabla}\times\vec{F}=\left|
+\begin{array}{ccc} 
+ \vec{i}&\vec{j}&\vec{k}\\
+ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\
+ y&z&x
+\end{array} \right|=(0-1)\vec{i}-(1-0)\vec{j}+(0-1)\vec{k}=-\vec{i}-\vec{j}-\vec{k}.$$
+ Como o rotacional não é o vetor nulo, também não é conservativo.
+
+ 
+\item[b)] Para calcular a integral diretamente, utilizamos a parametrização da curva e calculamos
+$$
+\vec{r}'(t)
+=
+\vec{i}
++
+2t\,\vec{j}
++
+3t^2\,\vec{k}.
+$$
+e
+$$
+\vec{F}(\vec{r}(t))
+=
+t^2\,\vec{i}
++
+t^3\,\vec{j}
++
+t\,\vec{k}.
+$$
+
+Assim,
+
+$$
+\begin{aligned}
+\vec{F}(\vec{r}(t))\cdot\vec{r}'(t)
+&=
+(t^2)(1)
++
+(t^3)(2t)
++
+(t)(3t^2)\\
+&=
+t^2+2t^4+3t^3\\&=
+\int_0^1
+\left(t^2+3t^3+2t^4\right)\,dt\\
+&=
+\left[
+\frac{t^3}{3}
++
+\frac{3t^4}{4}
++
+\frac{2t^5}{5}
+\right]_0^1\\
+&=
+\frac13+\frac34+\frac25\\
+&=\frac{89}{60}
+\end{aligned}
+$$
+\end{enumerate}
+ 
+
+\newpage
+
+\noindent $\bullet$ {\bf Questão 4} (3.0 pontos) Seja $S$ a superfície determinada pelo paraboloide
+\[
+z=4-x^2-y^2
+\]
+situada acima do plano $z=0$, orientada com normal cuja componente $z$ é positiva.
+
+Considere o campo
+\[
+\vec{F}(x,y,z)
+=
+-y\vec{i}+x\vec{j}+xz\vec{k}.
+\]
+
+\begin{enumerate}
+    \item[(a)] (0.75 ponto) Determine a curva $C$ e sua orientação para que ela seja positivamente orientada com relação a $S$. Faça um esboço da curva e determine uma parametrização simples.
+    
+\item[(b)] (0.75 ponto)  Calcule, usando a parametrização do item a),
+    \[
+    \oint_C \vec{F}\cdot d\vec{r}.
+    \]
+    
+
+    \item[(c)] (1.0 ponto)  Calcule, usando o Teorema de Stokes,
+    \[
+    \oint_C \vec{F}\cdot d\vec{r}.
+    \]
+
+    \item[(d)] (0.5 ponto)  Ao substituir $S$ por uma superfície plana que possua a mesma borda $C$, o resultado continua sendo igual àqueles produzido nos itens b) e c). Explique porque isso acontece.
+
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Solução:}
+
+\begin{enumerate}
+    \item[(a)] A curva $C$ é obtida pela interseção do
+    paraboloide com o plano $z=0$. Assim,
+    \[
+    0=4-x^2-y^2,
+    \]
+    ou seja,
+    \[
+    x^2+y^2=4.
+    \]
+
+    Portanto, $C$ é a circunferência de raio $2$, centrada na origem,
+    situada no plano $z=0$.
+    
+    Como a orientação de $S$ tem componente $z$ positiva, para obedecer a regra da mão direita, a orientação de $C$ é anti-horária (para quem olha de cima).
+
+    Uma parametrização compatível com a orientação de $S$ é
+    \[
+    \vec{r}(t)
+    =
+    2\cos t\,\vec{i}
+    +
+    2\sin t\,\vec{j},
+    \qquad
+    0\leq t\leq2\pi.
+    \]
+
+    \item[b)] Vamos calcular a integral de linha
+    \[
+    \oint_C \vec{F}\cdot d\vec{r}.
+    \]
+    por parametrização direta. Temos
+    \[
+    \vec{r}'(t)
+    =
+    -2\sin (t)\,\vec{i}
+    +
+    2\cos (t)\,\vec{j}
+    \]
+    e
+    \[
+    \vec{F}({r}(t))
+    =
+    -y\,\vec{i}
+    +
+    x\,\vec{j}
+    +
+    xz\,\vec{k}
+    =
+    -2\sin(t)\,\vec{i}
+    +
+    2\cos(t)\,\vec{j}.
+    \]
+    Assim,
+    \[
+    \vec{F}({r}(t))\cdot \vec{r}'(t)=4\sin^2(t)+4\cos^2(t)=4.\]
+    Portanto,
+    \[
+    \oint_C \vec{F}\cdot d\vec{r}=\int_0^{2\pi}4dt=8\pi.
+    \]
+    
+    \item[(c)] Temos
+     \[
+    \begin{aligned}
+    \nabla\times\vec{F}
+    &=
+    \left(
+    \frac{\partial (xz)}{\partial y}
+    -
+    \frac{\partial x}{\partial z}
+    \right)\vec{i}
+    +
+    \left(
+    \frac{\partial(-y)}{\partial z}
+    -
+    \frac{\partial(xz)}{\partial x}
+    \right)\vec{j}\\
+    &\qquad+
+    \left(
+    \frac{\partial x}{\partial x}
+    -
+    \frac{\partial(-y)}{\partial y}
+    \right)\vec{k}=\nabla\times\vec{F}
+    =
+    -z\vec{j}+2\vec{k}.
+    \end{aligned}
+    \]
+
+Pelo Teorema de Stokes,
+    \[
+    \oint_C\vec{F}\cdot d\vec{r}
+    =
+    \iint_S
+    (\nabla\times\vec{F})\cdot\vec{n}\,dS.
+    \]
+
+   Usando o fato que $S$ é dada pelo gráfico
+    \[
+    z=4-x^2-y^2,
+    \]
+    e sua orientação possui componente $z$ positiva, definimos $G=z-4+x^2+y^2$ e temos $\vec{\nabla}G=2x\vec{i}+2y\vec{j}+\vec{k}$. Observe que a orientação de $\vec{\nabla}G$ é a mesma orientação de $S$ e o rotacional em $S$ é dado por $\nabla\times\vec{F}=-(4-x^2-y^2)\vec{j}+2\vec{k}$. Portanto,
+    \begin{align*}
+    \oint_C\vec{F}\cdot d\vec{r}
+    &=
+    \iint_S
+    (\nabla\times\vec{F})\cdot\vec{n}\,dS\\
+&=    \iint_D
+    (\nabla\times\vec{F})\cdot\vec{\nabla}G\,dA\\
+    &=    \iint_D
+    ( -(4-x^2-y^2)\vec{j}+2\vec{k})\cdot(2x\vec{i}+2y\vec{j}+\vec{k})\,dA\\
+    &=    \iint_D
+    \left[
+    -2y(4-x^2-y^2)+2
+    \right]dA\\
+    \end{align*}
+onde $D$ é o disco
+    \[
+    D=\{(x,y):x^2+y^2\leq4\}.
+    \]
+Portanto,
+    \begin{align*}
+    \oint_C\vec{F}\cdot d\vec{r}
+    &=\int_0^{2\pi}\int_0^2
+    \left[
+    -2r\sin(\theta)(4-r^2)+2
+    \right]rdrd\theta\\
+    &=\int_0^2
+    \left[
+    2r^2(4-r^2)\cos(\theta)+2r\theta
+    \right]_{\theta=0}^{2\pi}dr\\
+    &=\int_0^2
+    4\pi r
+    dr\\&=8\pi
+    \end{align*}
+    
+    \item[(d)] Podemos substituir $S$ pelo disco
+    \[
+    D=
+    \left\{
+    (x,y,0):x^2+y^2\leq4
+    \right\},
+    \]
+    orientado pela normal
+    \[
+    \vec n=\vec{k}.
+    \]
+
+    O disco $D$ possui a mesma borda orientada $C$. Os resultados devem coincidir porque o Teorema de Stokes
+    estabelece que a integral de linha ao longo de $C$ é igual ao fluxo
+    do rotacional através de qualquer superfície orientada cuja borda
+    seja $C$, desde que as hipóteses do teorema sejam satisfeitas. Como $S$ e $D$ possuem a mesma borda orientada $C$, temos
+    \[
+    \iint_S
+    (\nabla\times\vec{F})\cdot\vec{n}\,dS
+    =
+    \iint_{D}
+    (\nabla\times\vec{F})\cdot\vec{n}\,dS.
+    \]
+
+    Consequentemente, ambos os cálculos fornecem
+    \[
+    \boxed{8\pi}.
+    \]
+\end{enumerate}
+
+
+
+\end{document}

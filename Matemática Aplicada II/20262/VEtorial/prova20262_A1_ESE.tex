@@ -1,0 +1,271 @@
+%!TEX program = pdflatex
+
+\documentclass[10pt,a4paper]{article}%
+\usepackage{amsmath,amsfonts,amstext,amsthm,esint}%,esint
+%\usepackage{pstricks,pst-plot}%
+\usepackage{graphics}%
+\usepackage[dvips]{graphicx}%
+%\usepackage[brazil]{babel}%
+\usepackage[latin1]{inputenc}%
+ \usepackage{tabu}
+\pagestyle{empty}%
+
+\usepackage{layout}  
+% 
+
+\setlength{\topmargin}{-2.5cm} \setlength{\oddsidemargin}{-1cm} %%% top margin -3
+\setlength{\evensidemargin}{1cm} \setlength{\textheight}{27cm}
+\setlength{\textwidth}{18cm}
+
+
+\renewcommand{\sin}{\operatorname{sen}}
+\renewcommand{\sinh}{\operatorname{senh}}
+
+\newcommand{\rot}{\vec{\nabla}\times}
+\newcommand{\grad}{\vec{\nabla}}
+\newcommand{\diver}{\vec{\nabla}\cdot}
+\newcommand{\F}{\vec{F}}
+\newcommand{\G}{\vec{G}}
+
+\everymath{\displaystyle}
+\begin{document}
+
+\noindent
+\begin{minipage}[l]{8.5cm}
+
+    {\small\bf UFRGS }
+    
+{\small\bf INSTITUTO DE MATEMÁTICA E ESTATÍSTICA}
+
+    {\small\bf Departamento de Matemática Pura e Aplicada}
+  
+   {\small\bf MAT01168 - Turma A - 2026/2 }
+
+    {\small\bf Prova da área I}
+\end{minipage}\hfill\begin{minipage}{7.3cm}
+    \begin{tabular}{|c|c|c|c|c|}  \hline
+        {\bf 1}&{\bf 2}&{\bf 3}& {\bf 4}& {\bf Total}\!\! \\
+        \hline\hline \hspace*{1cm}  &  \hspace*{1cm} & \hspace*{1cm} & \hspace*{1cm}& \hspace*{1cm}  \\
+        &&&& \\
+
+        &&&& \\
+        \hline
+    \end{tabular}
+\end{minipage}
+
+\vspace{0.2cm} \noindent \rule {17.9cm}{0.05cm}
+
+\linespread{1.0}
+
+\vspace{0,2cm} {\normalsize \noindent {\bf Nome:} \underline
+{\hspace{11.9cm}} {\bf Cartão:} \underline {\hspace{3.1cm}} 
+
+\large
+%%%%%%%%%%%%%%% questão 1
+\vspace{.5cm}
+
+\noindent {\footnotesize
+Regras Gerais:
+\begin{itemize}
+\item Não é permitido o uso de calculadoras, telefones ou qualquer outro recurso computacional ou de comunicação.
+\item Trabalhe individualmente e sem uso de material de consulta além do fornecido.
+\item Devolva o caderno de questões preenchido ao final da prova.
+\end{itemize}
+Regras para as questões abertas
+\begin{itemize}
+\item Seja sucinto, completo e claro.
+\item Justifique todo procedimento usado. 
+\item Indique identidades matemáticas usadas, em especial, itens da tabela.
+\item Use notação matemática consistente.
+\end{itemize}
+\vspace{5pt}
+
+\vspace{5pt}
+\begin{minipage}[l]{9cm}
+\noindent {\footnotesize Tabela do operador $\vec{\nabla}$:\\
+$f=f(x,y,z)$ e $g=g(x,y,z)$ são funções escalares;\\ $\vec{F}=\vec{F}(x,y,z)$ e $\vec{G}=\vec{G}(x,y,z)$ são funções vetoriais.\\
+{\tabulinesep=1mm
+\begin{tabu}{|l|c|}
+\hline
+1.& $\displaystyle\vec{\nabla}\left(f+g\right)=\vec{\nabla}f+\vec{\nabla}g$\\
+\hline
+2.& $\displaystyle\vec{\nabla}\cdot\left(\vec{F}+\vec{G}\right)=\vec{\nabla}\cdot \vec{F}+\vec{\nabla}\cdot \vec{G}$\\
+\hline
+3.&  $\displaystyle\vec{\nabla}\times\left(\vec{F}+\vec{G}\right)=\vec{\nabla}\times \vec{F}+\vec{\nabla}\times \vec{G}$\\
+\hline
+4.&  $\displaystyle\vec{\nabla}\left(fg\right)=f\vec{\nabla} g+g\vec{\nabla} f$\\
+\hline
+5.&  $\displaystyle\vec{\nabla}\cdot\left(f\vec{F}\right)=\left(\vec{\nabla}f\right) \cdot\vec{F}+f\left(\vec{\nabla}\cdot \vec{F}\right)$\\
+\hline
+6.&   $\displaystyle\vec{\nabla}\times\left(f\vec{F}\right)=\vec{\nabla}f \times\vec{F}+f\vec{\nabla}\times \vec{F}$\\
+\hline
+7.&  \begin{tabu}{c} $\displaystyle\vec{\nabla}\cdot \vec{\nabla} f=\vec{\nabla}^2f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}$,\\onde $\vec{\nabla}^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$ é o operador laplaciano	\end{tabu}\\
+\hline
+8.&$\displaystyle\vec{\nabla}\times\left( \vec{\nabla} f\right)=0$\\
+\hline
+9.&$\displaystyle\vec{\nabla}\cdot\left( \vec{\nabla}\times \vec{F}\right)=0$\\
+\hline
+10.&$\displaystyle\vec{\nabla}\times\left( \vec{\nabla}\times \vec{F}\right)=\vec{\nabla}\left(\vec{\nabla}\cdot \vec{F}\right)-\vec{\nabla}^2\vec{F}$\\
+\hline
+11.&$\displaystyle\vec{\nabla}\cdot\left( \vec{F}\times \vec{G}\right)=\vec{G}\cdot \left(\vec{\nabla}\times\vec{F}\right)-\vec{F}\cdot \left(\vec{\nabla}\times\vec{G}\right)$\\
+\hline
+12.&$\displaystyle\begin{array}{l}\vec{\nabla}\times\left( \vec{F}\times \vec{G}\right)=\left(\vec{G}\cdot \vec{\nabla}\right)\vec{F}-\vec{G}\left(\vec{\nabla}\cdot \vec{F}\right)-\\ ~\qquad\qquad\qquad-\left(\vec{F}\cdot \vec{\nabla}\right)\vec{G}+\vec{F}\left(\vec{\nabla}\cdot \vec{G}\right)\end{array}$\\
+\hline
+13.&$\displaystyle\begin{array}{l}\vec{\nabla}\left( \vec{F}\cdot \vec{G}\right)=\left(\vec{G}\cdot \vec{\nabla}\right)\vec{F}+\left(\vec{F}\cdot \vec{\nabla}\right)\vec{G}+\\\qquad\qquad\quad+\vec{F}\times\left(\vec{\nabla} \times \vec{G}\right)+\vec{G}\times\left(\vec{\nabla} \times \vec{F}\right)\end{array}$\\
+\hline
+14.&$\vec{\nabla}\varphi(r) = \varphi'(r)\hat{r}$\\
+\hline
+\end{tabu}}
+}
+\end{minipage}\begin{minipage}[l]{6cm}
+\noindent {\footnotesize Curvatura, torção e aceleração:\\
+{\tabulinesep=1mm
+\begin{tabu}{|c|c|}
+\hline
+Nome  & Fórmula\\
+\hline
+Vetor normal & $\vec{N}=\frac{\vec{r}\!~'(t)\times \vec{r}\!~''(t)\times \vec{r}\!~'(t)}{\left\|\vec{r}\!~'(t)\times \vec{r}\!~''(t)\times \vec{r}\!~'(t)\right\|}$ \\
+\hline
+Vetor binormal & $\vec{B}=\frac{\vec{r}\!~'(t)\times \vec{r}\!~''(t)}{\left\|\vec{r}\!~'(t)\times \vec{r}\!~''(t)\right\|}$ \\
+\hline
+ Curvatura & $\kappa=\left\|\frac{d\vec{T}}{ds} \right\|=\left\|\frac{\frac{d\vec{T}}{dt}}{\frac{ds}{dt}} \right\|=\frac{\left\|\frac{d\vec{T}}{dt}\right\|}{\left\|\frac{d\vec{r}}{dt}\right\|} =\frac{\|\vec{r}\!~'(t)\times\vec{r}\!~''(t)\|}{\|\vec{r}\!~'(t)\|^3}$ \\
+\hline
+ Torção &$\tau=-\frac{d\vec{B}}{ds}\cdot \vec{N}=\frac{\left(\vec{r}\!~'(t)\times \vec{r}\!~''(t)\right) \cdot \vec{r}\!~'''(t)}{\|\vec{r}'(t)\times \vec{r}\!~''(t)\|^2}$ \\
+\hline
+ \begin{tabu}{c} Módulo\\ da Torção\end{tabu} & $|\tau|=\left\|\frac{d\vec{B}}{ds} \right\|=\left\|\frac{\frac{d\vec{B}}{dt}}{\frac{ds}{dt}} \right\|=\frac{\left\|\frac{d\vec{B}}{dt}\right\|}{\left\|\frac{d\vec{r}}{dt}\right\|} $\\
+\hline
+ \begin{tabu}{c} Aceleração\\ normal\end{tabu} & $a_N=\frac{\|\vec{a}\times\vec{v}\|}{v}=\frac{v^2}{\rho}=\kappa v^2$\\
+\hline
+ \begin{tabu}{c} Aceleração\\ tangencial\end{tabu} & $a_T=\frac{\vec{a}\cdot\vec{v}}{v}=\frac{dv}{dt}$\\
+\hline
+\end{tabu}}
+}
+
+\vspace{10pt}
+
+\noindent Equações de Frenet-Serret:\\
+{\tabulinesep=1mm
+\begin{tabu}{|ccccc|}
+\hline
+$\frac{d \vec{T} }{ds}$ & $=$ &                  &$\kappa   \vec{N}$&\\
+$\frac{d\vec{N}}{ds}$   & $=$ & $-\kappa \vec{T}$&&+$\tau \vec{B}$\\
+$\frac{d\vec{B}}{ds}$   & $=$ &                  &$-\tau\vec{N}$    &\\
+\hline
+\end{tabu}
+}
+
+\end{minipage}
+
+%\layout{cm}
+
+\newpage
+               
+\noindent $\bullet$ {\bf Questão 1} (3.5 pontos): Considere a curva
+
+$$
+\vec{r}(t)
+=
+t\,\vec{i}
++
+t^2\,\vec{j}
++
+(t-t^2)\,\vec{k},
+\qquad 0\leq t\leq 1.
+$$
+
+\begin{enumerate}
+\item[a)] (0.75 ponto) Determine o vetor tangente unitário $\vec{T}(t)$.
+
+\item[b)] (0.75 ponto)  Determine a curvatura $\kappa(t)$ da curva.
+
+\item[c)] (0.75 ponto)  Determine a torção $\tau(t)$ da curva.
+
+\item[d)] (0.75 ponto)  Mostre que a curva está contida em um plano e determine a equação desse plano.
+
+\item[e)] (0.5 ponto) Se um objeto se desloca na trajetória descrita por essa curva com velocidade igual a $(2t) m/s$, qual seria as acelerações tangencial e normal?
+
+\end{enumerate}
+
+
+\newpage
+\noindent $\bullet$ {\bf Questão 2} (1.5 pontos): Um alpinista encontra-se em uma montanha cuja superfície, em uma determinada região, pode ser modelada pela função 
+$$ z=f(x,y)=1000+200x+150y-x^2-y^2, $$ 
+em que $x$ e $y$ são coordenadas horizontais, medidas em quilômetros, e $z$ representa a altitude, em metros. No instante considerado, o alpinista está no ponto $$ P=(2,1). $$ 
+\begin{enumerate} 
+\item[a)] (0.5 ponto) Determine a direção, no plano horizontal, na qual o alpinista deve caminhar a partir de $P$ para que sua altitude aumente o mais rapidamente possível.
+\item[(b)] (0.5 ponto) Calcule a taxa máxima de variação da altitude no ponto $P$. 
+\item[(c)] (0.5 ponto) O alpinista decide caminhar, a partir de $P$, na direção do vetor \[ \vec{u}=\frac{1}{5}(3\vec{i}+4\vec{j}). \] Determine a derivada direcional de $f$ em $P$ nessa direção e interprete geometricamente o sinal. 
+\end{enumerate} 
+
+\newpage
+
+\noindent $\bullet$ {\bf Questão 3} (2.0 pontos): Considere o campo vetorial
+$$
+\vec{F}(x,y,z)
+=
+y\,\vec{i}
++
+z\,\vec{j}
++
+x\,\vec{k}.
+$$
+
+Seja $C$ a curva parametrizada por
+
+$$
+\vec{r}(t)
+=
+t\,\vec{i}
++
+t^2\,\vec{j}
++
+t^3\,\vec{k},
+\qquad
+0\leq t\leq1.
+$$
+
+\begin{enumerate}
+\item[a)] (1.0 ponto) Verifique se o campo vetorial $\vec{F}$ é conservativo. Em caso afirmativo, determine uma função potencial $\phi(x,y,z)$ tal que $\vec{\nabla} \phi=\vec{F}$.
+\item[b)] (1.0 ponto) Calcule a integral de linha
+\[
+\int_C \vec{F}\cdot d\vec{r}.
+\]
+
+\end{enumerate}
+
+
+\newpage
+
+\noindent $\bullet$ {\bf Questão 4} (3.0 pontos) Seja $S$ a superfície determinada pelo paraboloide
+\[
+z=4-x^2-y^2
+\]
+situada acima do plano $z=0$, orientada com normal cuja componente $z$ é positiva.
+
+Considere o campo
+\[
+\vec{F}(x,y,z)
+=
+-y\vec{i}+x\vec{j}+xz\vec{k}.
+\]
+
+\begin{enumerate}
+    \item[(a)] (0.75 ponto) Determine a curva $C$ e sua orientação para que ela seja positivamente orientada com relação a $S$. Faça um esboço da curva e determine uma parametrização simples.
+    
+\item[(b)] (0.75 ponto)  Calcule, usando a parametrização do item a),
+    \[
+    \oint_C \vec{F}\cdot d\vec{r}.
+    \]
+    
+
+    \item[(c)] (1.0 ponto)  Calcule, usando o Teorema de Stokes,
+    \[
+    \oint_C \vec{F}\cdot d\vec{r}.
+    \]
+
+    \item[(d)] (0.5 ponto)  Ao substituir $S$ por uma superfície plana que possua a mesma borda $C$, o resultado continua sendo igual àqueles produzido nos itens b) e c). Explique porque isso acontece.
+
+\end{enumerate}
+
+
+\end{document}
