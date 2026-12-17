@@ -75,3 +75,35 @@ spectrum_plot('espectro_derivada_rec2.pdf',w,d(w),r'$|D(w)|$',[-2,-1,0,1,2],[1],
 w=np.linspace(-5.6,5.6,2801)
 h=(d(w-3)+d(w+3))/2
 spectrum_plot('espectro_modulado_rec2.pdf',w,h,r'$|H(w)|$',range(-5,6),[.5],[(v,.5) for v in [-4,-2,2,4]])
+
+# Questão 2: função, derivada por partes e impulsos da segunda derivada.
+fig, axes = plt.subplots(1, 3, figsize=(10, 2.6))
+for ax, title in zip(axes, [r'$f(t)$', r"$f'(t)$", r"$f''(t)$"]):
+    for side in ['top', 'right']:
+        ax.spines[side].set_visible(False)
+    ax.spines['bottom'].set_position('zero')
+    ax.spines['left'].set_position('zero')
+    ax.set_xlim(-.2, 4.8)
+    ax.set_ylim(-1.4, 1.6)
+    ax.set_xticks([1, 3, 4])
+    ax.set_yticks([-1, 1])
+    ax.set_title(title)
+    ax.text(4.6, .12, r'$t$')
+axes[0].plot([0,1,3,4,4.6], [0,1,1,0,0], color='C0', lw=1.8)
+for x in [1,3]:
+    axes[0].plot([x,x],[0,1],':',color='gray',lw=.8)
+axes[0].plot([0,3],[1,1],':',color='gray',lw=.8)
+for lo,hi,value in [(0,1,1),(1,3,0),(3,4,-1),(4,4.6,0)]:
+    axes[1].plot([lo,hi],[value,value],color='C0',lw=1.8)
+    for x in [lo,hi]:
+        if x in [1,3,4]:
+            axes[1].plot(x,value,'o',mfc='white',mec='C0',ms=4,zorder=5)
+for x in [1,3,4]:
+    axes[1].plot([x,x],[-1,1],':',color='gray',lw=.6)
+axes[2].plot([0,4.6],[0,0],color='C0',lw=1.5)
+for x,weight in [(1,-1),(3,-1),(4,1)]:
+    axes[2].annotate('',xy=(x,weight),xytext=(x,0),arrowprops=dict(arrowstyle='-|>',color='C0',lw=1.8))
+    axes[2].text(x+.15,weight,str(weight),ha='left',va='center')
+fig.tight_layout(w_pad=2)
+fig.savefig(Path(__file__).with_name('derivadas_q2_rec2.pdf'))
+plt.close(fig)

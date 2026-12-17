@@ -36,22 +36,26 @@ $$\boxed{y'(2^+)-y'(2^-)=3.}$$
 \noindent\textbf{Questão 2} (2.5 pontos) Considere, para $t\geq0$,
 $$f(t)=\begin{cases}t,&0\leq t<1,\\1,&1\leq t<3,\\4-t,&3\leq t<4,\\0,&t\geq4.\end{cases}$$
 \begin{enumerate}
-\item[a)] (1.25 pontos) Escreva $f(t)$ e $f'(t)$ em termos da função de Heaviside e do delta de Dirac.
-\item[b)] (1.25 pontos) Calcule as transformadas de Laplace de $f(t)$ e de $f'(t)$.
+\item[a)] (0.5 ponto) Esboce os gráficos de $f(t)$, $f'(t)$ e $f''(t)$.
+\item[b)] (1.0 ponto) Escreva $f(t)$, $f'(t)$ e $f''(t)$ em termos de deltas de Dirac e funções de Heaviside.
+\item[c)] (1.0 ponto) Calcule as transformadas de Laplace de $f(t)$, $f'(t)$ e $f''(t)$.
 \end{enumerate}
 \medskip\noindent\textbf{Gabarito.}
 \begin{enumerate}
-\item[a)] Para $t\geq0$,
+\item[a)] Os gráficos são apresentados abaixo. Em $f''$, as setas representam os impulsos, com os pesos indicados.
+\begin{center}\includegraphics[width=0.96\linewidth]{pics/derivadas_q2_rec2.pdf}\end{center}
+\item[b)] Para $t\geq0$,
 $$\boxed{f(t)=t-(t-1)u(t-1)-(t-3)u(t-3)+(t-4)u(t-4).}$$
-Derivando e usando $(t-a)\delta(t-a)=0$, obtemos
+Derivando e usando $(t-a)\delta(t-a)=0$,
 $$\boxed{f'(t)=1-u(t-1)-u(t-3)+u(t-4).}$$
-Não há impulsos de Dirac em $f'$, pois $f$ é contínua nos pontos de mudança de expressão. Os saltos ocorrem em $f'$.
-\item[b)] Pela transformada da rampa deslocada,
-$$\boxed{\mathcal L\{f(t)\}=F(s)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}{s^2}
-=\frac{(1-e^{-s})(1-e^{-3s})}{s^2}.}$$
-Como $f(0)=0$,
-$$\boxed{\mathcal L\{f'(t)\}=sF(s)-f(0)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}s.}$$
-Em $s=0$, as expressões são entendidas por continuidade: as transformadas valem $3$ e $0$, respectivamente.
+Como $f$ é contínua, não há impulsos em $f'$. Os saltos de $f'$ em $1$, $3$ e $4$ têm amplitudes $-1$, $-1$ e $1$, respectivamente. Logo,
+$$\boxed{f''(t)=-\delta(t-1)-\delta(t-3)+\delta(t-4).}$$
+\item[c)] Pela transformada da rampa deslocada,
+$$\boxed{\mathcal L\{f(t)\}=F(s)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}{s^2}.}$$
+Como $f(0)=0$ e $f'(0^+)=1$,
+$$\boxed{\mathcal L\{f'(t)\}=sF(s)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}s,}$$
+$$\boxed{\mathcal L\{f''(t)\}=s^2F(s)-1=-e^{-s}-e^{-3s}+e^{-4s}.}$$
+A última expressão também resulta diretamente da transformada dos impulsos de Dirac.
 \end{enumerate}
 
 \newpage
