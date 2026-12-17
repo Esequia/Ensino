@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,graphicx,pdfpages}
+\pagestyle{empty}
+\setlength{\topmargin}{-1.2cm}
+\setlength{\oddsidemargin}{-1cm}
+\setlength{\textwidth}{18cm}
+\setlength{\textheight}{26cm}
+\renewcommand{\sin}{\operatorname{sen}}
+\begin{document}
+% Capa e dois formulários preservados do modelo; somente o semestre foi atualizado.
+\includepdf[pages=-]{pics/formularios_rec2_20262.pdf}
+\noindent\textbf{Questão 1} (2.5 pontos) Um oscilador amortecido é descrito, em unidades consistentes, pelo problema de valor inicial
+$$y''(t)+4y'(t)+5y(t)=3\delta(t-2),\qquad y(0)=0,\quad y'(0)=1.$$
+Usando a técnica de transformada de Laplace, resolva os itens abaixo.
+\begin{enumerate}
+\item[a)] (0.5 ponto) Classifique o amortecimento do sistema e justifique.
+\item[b)] (0.75 ponto) Calcule $Y(s)=\mathcal L\{y(t)\}$.
+\item[c)] (1.0 ponto) Determine $y(t)$.
+\item[d)] (0.25 ponto) Calcule o salto da velocidade $y'(2^+)-y'(2^-)$ causado pelo impulso.
+\end{enumerate}
+\medskip\noindent\textbf{Gabarito.}
+\begin{enumerate}
+\item[a)] A equação característica é $r^2+4r+5=0$, cujas raízes são $-2\pm i$. Portanto, o sistema é \textbf{subamortecido}.
+\item[b)] Aplicando a transformada e as condições iniciais,
+$$(s^2Y-1)+4sY+5Y=3e^{-2s}.$$
+Logo,
+$$\boxed{Y(s)=\frac{1+3e^{-2s}}{(s+2)^2+1}.}$$
+\item[c)] Como $\mathcal L^{-1}\{[(s+2)^2+1]^{-1}\}=e^{-2t}\sin t$, o deslocamento temporal fornece
+$$\boxed{y(t)=e^{-2t}\sin t+3u(t-2)e^{-2(t-2)}\sin(t-2).}$$
+\item[d)] A parcela ativada em $t=2$ é nula nesse instante, mas sua derivada à direita vale $3$. Assim,
+$$\boxed{y'(2^+)-y'(2^-)=3.}$$
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Questão 2} (2.5 pontos) Considere, para $t\geq0$,
+$$f(t)=\begin{cases}t,&0\leq t<1,\\1,&1\leq t<3,\\4-t,&3\leq t<4,\\0,&t\geq4.\end{cases}$$
+\begin{enumerate}
+\item[a)] (0.75 ponto) Escreva $f(t)$ em termos da função de Heaviside.
+\item[b)] (1.0 ponto) Calcule $F(s)=\mathcal L\{f(t)\}$.
+\item[c)] (0.75 ponto) Calcule a transformada inversa
+$$\mathcal L^{-1}\left\{\frac{(s+1)e^{-2s}}{s^2+2s+5}\right\}.$$
+\end{enumerate}
+\medskip\noindent\textbf{Gabarito.}
+\begin{enumerate}
+\item[a)] A inclinação é inicialmente $1$; sofre variações $-1$, $-1$ e $+1$ nos instantes $1$, $3$ e $4$. Portanto,
+$$\boxed{f(t)=t-(t-1)u(t-1)-(t-3)u(t-3)+(t-4)u(t-4),\quad t\geq0.}$$
+\item[b)] Usando $\mathcal L\{t\}=1/s^2$ e o deslocamento temporal,
+$$\boxed{F(s)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}{s^2}=\frac{(1-e^{-s})(1-e^{-3s})}{s^2}.}$$
+A singularidade da expressão em $s=0$ é removível: $F(0)=\int_0^4f(t)\,dt=3$.
+\item[c)] Completando o quadrado, $s^2+2s+5=(s+1)^2+4$. Assim,
+$$\mathcal L^{-1}\left\{\frac{s+1}{(s+1)^2+4}\right\}=e^{-t}\cos(2t).$$
+Aplicando o deslocamento temporal,
+$$\boxed{u(t-2)e^{-(t-2)}\cos\bigl(2(t-2)\bigr).}$$
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Questão 3} (2.5 pontos) Considere a função definida em um período por
+$$f(t)=\begin{cases}0,&-\pi\leq t<0,\\t,&0\leq t<\pi,\end{cases}$$
+e estendida periodicamente com período $2\pi$.
+\begin{enumerate}
+\item[a)] (0.5 ponto) Determine a frequência angular fundamental $w_1$ e esboce o gráfico de $f$ no intervalo $[-2\pi,2\pi]$.
+\item[b)] (1.5 pontos) Calcule os coeficientes $a_0$, $a_n$ e $b_n$ e escreva a série de Fourier de $f$.
+\item[c)] (0.5 ponto) Para quais valores a série converge em $t=0$ e em $t=\pi$? Justifique.
+\end{enumerate}
+\medskip\noindent\textbf{Gabarito.}
+\begin{enumerate}
+\item[a)] O período fundamental é $T=2\pi$, logo $\boxed{w_1=1}$ e $w_n=n$.
+\begin{center}\includegraphics[width=0.72\textwidth]{pics/serie_rec2.pdf}\end{center}
+\item[b)] Como $f$ é nula na metade negativa do período,
+$$a_0=\frac1\pi\int_0^\pi t\,dt=\frac\pi2.$$
+Para $n\geq1$, integrando por partes,
+$$a_n=\frac1\pi\left[\frac{t\sin(nt)}n+\frac{\cos(nt)}{n^2}\right]_0^\pi
+=\boxed{\frac{(-1)^n-1}{\pi n^2}},$$
+$$b_n=\frac1\pi\left[-\frac{t\cos(nt)}n+\frac{\sin(nt)}{n^2}\right]_0^\pi
+=\boxed{\frac{(-1)^{n+1}}n}.$$
+Portanto,
+$$\boxed{\frac\pi4+\sum_{n=1}^\infty\left[\frac{(-1)^n-1}{\pi n^2}\cos(nt)+\frac{(-1)^{n+1}}n\sin(nt)\right].}$$
+\item[c)] A série converge para a média dos limites laterais. Em $t=0$, ambos são zero, logo a soma é $\boxed{0}$. Em $t=\pi$, os limites são $\pi$ e $0$, logo a soma é $\boxed{\pi/2}$, embora $f(\pi)=0$ pela extensão periódica.
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Questão 4} (2.5 pontos) Considere $f(t)=e^{-2|t|}$, $t\in\mathbb R$, e a convenção
+$$F(w)=\mathcal F\{f(t)\}=\int_{-\infty}^{\infty}f(t)e^{-iwt}\,dt.$$
+\begin{enumerate}
+\item[a)] (1.0 ponto) Usando a definição, mostre que $F(w)=4/(4+w^2)$.
+\item[b)] (0.75 ponto) Determine $g(t)$ cuja transformada de Fourier é
+$$G(w)=\frac{4iw}{4+w^2}.$$
+\item[c)] (0.75 ponto) Determine $h(t)$ cuja transformada de Fourier é
+$$H(w)=\frac{2i(w-3)}{4+(w-3)^2}+\frac{2i(w+3)}{4+(w+3)^2}.$$
+\end{enumerate}
+\medskip\noindent\textbf{Gabarito.}
+\begin{enumerate}
+\item[a)] Como $f$ é real e par, a parte ímpar do integrando não contribui. Logo,
+$$F(w)=2\int_0^\infty e^{-2t}\cos(wt)\,dt
+=2\frac{2}{4+w^2}=\boxed{\frac4{4+w^2}}.$$
+Na última igualdade, usamos o item 1 da tabela de integrais definidas, com $a=2$ e $m=w$.
+\item[b)] Como $G(w)=iwF(w)$, temos $g=f'$ para $t\ne0$. Assim,
+$$\boxed{g(t)=\begin{cases}2e^{2t},&t<0,\\-2e^{-2t},&t>0.\end{cases}}$$
+O valor em $t=0$ não altera a transformada; podemos adotar $g(0)=0$. Não há impulso de Dirac, pois $f$ é contínua.
+\item[c)] Observamos que
+$$H(w)=\tfrac12G(w-3)+\tfrac12G(w+3).$$
+Pela modulação,
+$$\boxed{h(t)=g(t)\cos(3t)=\begin{cases}2e^{2t}\cos(3t),&t<0,\\-2e^{-2t}\cos(3t),&t>0.\end{cases}}$$
+Podemos adotar $h(0)=0$.
+\end{enumerate}
+
+\end{document}

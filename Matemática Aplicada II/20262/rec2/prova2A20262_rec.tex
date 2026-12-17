@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,graphicx,pdfpages}
+\pagestyle{empty}
+\setlength{\topmargin}{-1.2cm}
+\setlength{\oddsidemargin}{-1cm}
+\setlength{\textwidth}{18cm}
+\setlength{\textheight}{26cm}
+\renewcommand{\sin}{\operatorname{sen}}
+\begin{document}
+% Capa e dois formulários preservados do modelo; somente o semestre foi atualizado.
+\includepdf[pages=-]{pics/formularios_rec2_20262.pdf}
+\noindent\textbf{Questão 1} (2.5 pontos) Um oscilador amortecido é descrito, em unidades consistentes, pelo problema de valor inicial
+$$y''(t)+4y'(t)+5y(t)=3\delta(t-2),\qquad y(0)=0,\quad y'(0)=1.$$
+Usando a técnica de transformada de Laplace, resolva os itens abaixo.
+\begin{enumerate}
+\item[a)] (0.5 ponto) Classifique o amortecimento do sistema e justifique.
+\item[b)] (0.75 ponto) Calcule $Y(s)=\mathcal L\{y(t)\}$.
+\item[c)] (1.0 ponto) Determine $y(t)$.
+\item[d)] (0.25 ponto) Calcule o salto da velocidade $y'(2^+)-y'(2^-)$ causado pelo impulso.
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Questão 2} (2.5 pontos) Considere, para $t\geq0$,
+$$f(t)=\begin{cases}t,&0\leq t<1,\\1,&1\leq t<3,\\4-t,&3\leq t<4,\\0,&t\geq4.\end{cases}$$
+\begin{enumerate}
+\item[a)] (0.75 ponto) Escreva $f(t)$ em termos da função de Heaviside.
+\item[b)] (1.0 ponto) Calcule $F(s)=\mathcal L\{f(t)\}$.
+\item[c)] (0.75 ponto) Calcule a transformada inversa
+$$\mathcal L^{-1}\left\{\frac{(s+1)e^{-2s}}{s^2+2s+5}\right\}.$$
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Questão 3} (2.5 pontos) Considere a função definida em um período por
+$$f(t)=\begin{cases}0,&-\pi\leq t<0,\\t,&0\leq t<\pi,\end{cases}$$
+e estendida periodicamente com período $2\pi$.
+\begin{enumerate}
+\item[a)] (0.5 ponto) Determine a frequência angular fundamental $w_1$ e esboce o gráfico de $f$ no intervalo $[-2\pi,2\pi]$.
+\item[b)] (1.5 pontos) Calcule os coeficientes $a_0$, $a_n$ e $b_n$ e escreva a série de Fourier de $f$.
+\item[c)] (0.5 ponto) Para quais valores a série converge em $t=0$ e em $t=\pi$? Justifique.
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Questão 4} (2.5 pontos) Considere $f(t)=e^{-2|t|}$, $t\in\mathbb R$, e a convenção
+$$F(w)=\mathcal F\{f(t)\}=\int_{-\infty}^{\infty}f(t)e^{-iwt}\,dt.$$
+\begin{enumerate}
+\item[a)] (1.0 ponto) Usando a definição, mostre que $F(w)=4/(4+w^2)$.
+\item[b)] (0.75 ponto) Determine $g(t)$ cuja transformada de Fourier é
+$$G(w)=\frac{4iw}{4+w^2}.$$
+\item[c)] (0.75 ponto) Determine $h(t)$ cuja transformada de Fourier é
+$$H(w)=\frac{2i(w-3)}{4+(w-3)^2}+\frac{2i(w+3)}{4+(w+3)^2}.$$
+\end{enumerate}
+
+\end{document}
