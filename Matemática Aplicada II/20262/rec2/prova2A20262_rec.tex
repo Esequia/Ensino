@@ -24,10 +24,8 @@ Usando a técnica de transformada de Laplace, resolva os itens abaixo.
 \noindent\textbf{Questão 2} (2.5 pontos) Considere, para $t\geq0$,
 $$f(t)=\begin{cases}t,&0\leq t<1,\\1,&1\leq t<3,\\4-t,&3\leq t<4,\\0,&t\geq4.\end{cases}$$
 \begin{enumerate}
-\item[a)] (0.75 ponto) Escreva $f(t)$ em termos da função de Heaviside.
-\item[b)] (1.0 ponto) Calcule $F(s)=\mathcal L\{f(t)\}$.
-\item[c)] (0.75 ponto) Calcule a transformada inversa
-$$\mathcal L^{-1}\left\{\frac{(s+1)e^{-2s}}{s^2+2s+5}\right\}.$$
+\item[a)] (1.25 pontos) Escreva $f(t)$ e $f'(t)$ em termos da função de Heaviside e do delta de Dirac.
+\item[b)] (1.25 pontos) Calcule as transformadas de Laplace de $f(t)$ e de $f'(t)$.
 \end{enumerate}
 
 \newpage
@@ -37,18 +35,16 @@ e estendida periodicamente com período $2\pi$.
 \begin{enumerate}
 \item[a)] (0.5 ponto) Determine a frequência angular fundamental $w_1$ e esboce o gráfico de $f$ no intervalo $[-2\pi,2\pi]$.
 \item[b)] (1.5 pontos) Calcule os coeficientes $a_0$, $a_n$ e $b_n$ e escreva a série de Fourier de $f$.
-\item[c)] (0.5 ponto) Para quais valores a série converge em $t=0$ e em $t=\pi$? Justifique.
+\item[c)] (0.5 ponto) Calcule os cinco coeficientes $C_0$, $C_1$, $C_2$, $C_{-1}$ e $C_{-2}$ da série complexa e faça os diagramas dos espectros de magnitude e de fase para essas cinco raias.
 \end{enumerate}
 
 \newpage
-\noindent\textbf{Questão 4} (2.5 pontos) Considere $f(t)=e^{-2|t|}$, $t\in\mathbb R$, e a convenção
-$$F(w)=\mathcal F\{f(t)\}=\int_{-\infty}^{\infty}f(t)e^{-iwt}\,dt.$$
+\noindent\textbf{Questão 4} (2.5 pontos) Dados $f(t)=e^{-2|t|}$ e o diagrama de magnitudes da transformada de Fourier de uma função $g(t)$, representado abaixo, responda aos itens.
+\begin{center}\includegraphics[width=0.48\textwidth]{pics/espectro_g_rec2.pdf}\end{center}
 \begin{enumerate}
-\item[a)] (1.0 ponto) Usando a definição, mostre que $F(w)=4/(4+w^2)$.
-\item[b)] (0.75 ponto) Determine $g(t)$ cuja transformada de Fourier é
-$$G(w)=\frac{4iw}{4+w^2}.$$
-\item[c)] (0.75 ponto) Determine $h(t)$ cuja transformada de Fourier é
-$$H(w)=\frac{2i(w-3)}{4+(w-3)^2}+\frac{2i(w+3)}{4+(w+3)^2}.$$
+\item[a)] (1.0 ponto) Calcule $F(w)$ usando a definição de transformada de Fourier.
+\item[b)] (0.75 ponto) Esboce o diagrama de magnitudes da transformada de Fourier de $g'(t)$.
+\item[c)] (0.75 ponto) Esboce o diagrama de magnitudes da transformada de Fourier de $g'(t)\cos(3t)$.
 \end{enumerate}
 
 \end{document}

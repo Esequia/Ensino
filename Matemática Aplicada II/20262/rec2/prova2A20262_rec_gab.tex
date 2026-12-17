@@ -36,22 +36,22 @@ $$\boxed{y'(2^+)-y'(2^-)=3.}$$
 \noindent\textbf{Questão 2} (2.5 pontos) Considere, para $t\geq0$,
 $$f(t)=\begin{cases}t,&0\leq t<1,\\1,&1\leq t<3,\\4-t,&3\leq t<4,\\0,&t\geq4.\end{cases}$$
 \begin{enumerate}
-\item[a)] (0.75 ponto) Escreva $f(t)$ em termos da função de Heaviside.
-\item[b)] (1.0 ponto) Calcule $F(s)=\mathcal L\{f(t)\}$.
-\item[c)] (0.75 ponto) Calcule a transformada inversa
-$$\mathcal L^{-1}\left\{\frac{(s+1)e^{-2s}}{s^2+2s+5}\right\}.$$
+\item[a)] (1.25 pontos) Escreva $f(t)$ e $f'(t)$ em termos da função de Heaviside e do delta de Dirac.
+\item[b)] (1.25 pontos) Calcule as transformadas de Laplace de $f(t)$ e de $f'(t)$.
 \end{enumerate}
 \medskip\noindent\textbf{Gabarito.}
 \begin{enumerate}
-\item[a)] A inclinação é inicialmente $1$; sofre variações $-1$, $-1$ e $+1$ nos instantes $1$, $3$ e $4$. Portanto,
-$$\boxed{f(t)=t-(t-1)u(t-1)-(t-3)u(t-3)+(t-4)u(t-4),\quad t\geq0.}$$
-\item[b)] Usando $\mathcal L\{t\}=1/s^2$ e o deslocamento temporal,
-$$\boxed{F(s)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}{s^2}=\frac{(1-e^{-s})(1-e^{-3s})}{s^2}.}$$
-A singularidade da expressão em $s=0$ é removível: $F(0)=\int_0^4f(t)\,dt=3$.
-\item[c)] Completando o quadrado, $s^2+2s+5=(s+1)^2+4$. Assim,
-$$\mathcal L^{-1}\left\{\frac{s+1}{(s+1)^2+4}\right\}=e^{-t}\cos(2t).$$
-Aplicando o deslocamento temporal,
-$$\boxed{u(t-2)e^{-(t-2)}\cos\bigl(2(t-2)\bigr).}$$
+\item[a)] Para $t\geq0$,
+$$\boxed{f(t)=t-(t-1)u(t-1)-(t-3)u(t-3)+(t-4)u(t-4).}$$
+Derivando e usando $(t-a)\delta(t-a)=0$, obtemos
+$$\boxed{f'(t)=1-u(t-1)-u(t-3)+u(t-4).}$$
+Não há impulsos de Dirac em $f'$, pois $f$ é contínua nos pontos de mudança de expressão. Os saltos ocorrem em $f'$.
+\item[b)] Pela transformada da rampa deslocada,
+$$\boxed{\mathcal L\{f(t)\}=F(s)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}{s^2}
+=\frac{(1-e^{-s})(1-e^{-3s})}{s^2}.}$$
+Como $f(0)=0$,
+$$\boxed{\mathcal L\{f'(t)\}=sF(s)-f(0)=\frac{1-e^{-s}-e^{-3s}+e^{-4s}}s.}$$
+Em $s=0$, as expressões são entendidas por continuidade: as transformadas valem $3$ e $0$, respectivamente.
 \end{enumerate}
 
 \newpage
@@ -61,12 +61,12 @@ e estendida periodicamente com período $2\pi$.
 \begin{enumerate}
 \item[a)] (0.5 ponto) Determine a frequência angular fundamental $w_1$ e esboce o gráfico de $f$ no intervalo $[-2\pi,2\pi]$.
 \item[b)] (1.5 pontos) Calcule os coeficientes $a_0$, $a_n$ e $b_n$ e escreva a série de Fourier de $f$.
-\item[c)] (0.5 ponto) Para quais valores a série converge em $t=0$ e em $t=\pi$? Justifique.
+\item[c)] (0.5 ponto) Calcule os cinco coeficientes $C_0$, $C_1$, $C_2$, $C_{-1}$ e $C_{-2}$ da série complexa e faça os diagramas dos espectros de magnitude e de fase para essas cinco raias.
 \end{enumerate}
 \medskip\noindent\textbf{Gabarito.}
 \begin{enumerate}
 \item[a)] O período fundamental é $T=2\pi$, logo $\boxed{w_1=1}$ e $w_n=n$.
-\begin{center}\includegraphics[width=0.72\textwidth]{pics/serie_rec2.pdf}\end{center}
+\begin{center}\includegraphics[width=0.55\textwidth]{pics/serie_rec2.pdf}\end{center}
 \item[b)] Como $f$ é nula na metade negativa do período,
 $$a_0=\frac1\pi\int_0^\pi t\,dt=\frac\pi2.$$
 Para $n\geq1$, integrando por partes,
@@ -76,33 +76,42 @@ $$b_n=\frac1\pi\left[-\frac{t\cos(nt)}n+\frac{\sin(nt)}{n^2}\right]_0^\pi
 =\boxed{\frac{(-1)^{n+1}}n}.$$
 Portanto,
 $$\boxed{\frac\pi4+\sum_{n=1}^\infty\left[\frac{(-1)^n-1}{\pi n^2}\cos(nt)+\frac{(-1)^{n+1}}n\sin(nt)\right].}$$
-\item[c)] A série converge para a média dos limites laterais. Em $t=0$, ambos são zero, logo a soma é $\boxed{0}$. Em $t=\pi$, os limites são $\pi$ e $0$, logo a soma é $\boxed{\pi/2}$, embora $f(\pi)=0$ pela extensão periódica.
+\item[c)] Usando $C_0=a_0/2$, $C_n=(a_n-ib_n)/2$ e $C_{-n}=\overline{C_n}$,
+$$\boxed{C_0=\frac\pi4,\quad C_1=-\frac1\pi-\frac i2,\quad C_{-1}=-\frac1\pi+\frac i2,
+\quad C_2=\frac i4,\quad C_{-2}=-\frac i4.}$$
+Se $\theta=\pi-\arctan(\pi/2)$, as magnitudes e fases principais são
+$$\begin{array}{c|ccccc}
+n&-2&-1&0&1&2\\\hline
+|C_n|&1/4&\sqrt{1/\pi^2+1/4}&\pi/4&\sqrt{1/\pi^2+1/4}&1/4\\
+\arg C_n&-\pi/2&\theta&0&-\theta&\pi/2
+\end{array}$$
+\begin{center}\includegraphics[width=0.85\textwidth]{pics/espectros_serie_rec2.pdf}\end{center}
 \end{enumerate}
 
 \newpage
-\noindent\textbf{Questão 4} (2.5 pontos) Considere $f(t)=e^{-2|t|}$, $t\in\mathbb R$, e a convenção
-$$F(w)=\mathcal F\{f(t)\}=\int_{-\infty}^{\infty}f(t)e^{-iwt}\,dt.$$
+\noindent\textbf{Questão 4} (2.5 pontos) Dados $f(t)=e^{-2|t|}$ e o diagrama de magnitudes da transformada de Fourier de uma função $g(t)$, representado abaixo, responda aos itens.
+\begin{center}\includegraphics[width=0.48\textwidth]{pics/espectro_g_rec2.pdf}\end{center}
 \begin{enumerate}
-\item[a)] (1.0 ponto) Usando a definição, mostre que $F(w)=4/(4+w^2)$.
-\item[b)] (0.75 ponto) Determine $g(t)$ cuja transformada de Fourier é
-$$G(w)=\frac{4iw}{4+w^2}.$$
-\item[c)] (0.75 ponto) Determine $h(t)$ cuja transformada de Fourier é
-$$H(w)=\frac{2i(w-3)}{4+(w-3)^2}+\frac{2i(w+3)}{4+(w+3)^2}.$$
+\item[a)] (1.0 ponto) Calcule $F(w)$ usando a definição de transformada de Fourier.
+\item[b)] (0.75 ponto) Esboce o diagrama de magnitudes da transformada de Fourier de $g'(t)$.
+\item[c)] (0.75 ponto) Esboce o diagrama de magnitudes da transformada de Fourier de $g'(t)\cos(3t)$.
 \end{enumerate}
 \medskip\noindent\textbf{Gabarito.}
 \begin{enumerate}
-\item[a)] Como $f$ é real e par, a parte ímpar do integrando não contribui. Logo,
-$$F(w)=2\int_0^\infty e^{-2t}\cos(wt)\,dt
-=2\frac{2}{4+w^2}=\boxed{\frac4{4+w^2}}.$$
-Na última igualdade, usamos o item 1 da tabela de integrais definidas, com $a=2$ e $m=w$.
-\item[b)] Como $G(w)=iwF(w)$, temos $g=f'$ para $t\ne0$. Assim,
-$$\boxed{g(t)=\begin{cases}2e^{2t},&t<0,\\-2e^{-2t},&t>0.\end{cases}}$$
-O valor em $t=0$ não altera a transformada; podemos adotar $g(0)=0$. Não há impulso de Dirac, pois $f$ é contínua.
-\item[c)] Observamos que
-$$H(w)=\tfrac12G(w-3)+\tfrac12G(w+3).$$
-Pela modulação,
-$$\boxed{h(t)=g(t)\cos(3t)=\begin{cases}2e^{2t}\cos(3t),&t<0,\\-2e^{-2t}\cos(3t),&t>0.\end{cases}}$$
-Podemos adotar $h(0)=0$.
+\item[a)] Pela definição e pela paridade de $f$,
+$$F(w)=\int_{-\infty}^{\infty}e^{-2|t|}e^{-iwt}\,dt
+=2\int_0^\infty e^{-2t}\cos(wt)\,dt
+=2\frac2{4+w^2}=\boxed{\frac4{4+w^2}}.$$
+\item[b)] Seja $D(w)=\mathcal F\{g'(t)\}=iwG(w)$. Do gráfico, $|G(w)|=2-|w|$ para $|w|\leq2$ e zero fora desse intervalo. Logo,
+$$\boxed{|D(w)|=\begin{cases}|w|(2-|w|),&|w|\leq2,\\0,&|w|>2.\end{cases}}$$
+Os máximos têm altura $1$ e ocorrem em $w=\pm1$.
+\begin{center}\includegraphics[width=0.48\textwidth]{pics/espectro_derivada_rec2.pdf}\end{center}
+\item[c)] Seja $H(w)=\mathcal F\{g'(t)\cos(3t)\}$. Pela modulação,
+$$H(w)=\tfrac12D(w-3)+\tfrac12D(w+3).$$
+Os suportes das cópias estão em $[1,5]$ e $[-5,-1]$, sem sobreposição. Portanto,
+$$\boxed{|H(w)|=\tfrac12|D(w-3)|+\tfrac12|D(w+3)|.}$$
+Os máximos têm altura $1/2$ e ocorrem em $w=-4,-2,2,4$.
+\begin{center}\includegraphics[width=0.78\textwidth]{pics/espectro_modulado_rec2.pdf}\end{center}
 \end{enumerate}
 
 \end{document}
